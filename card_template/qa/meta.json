@@ -4,7 +4,6 @@
   "fields": [
     "Front",
     "Back",
-    "Hint",
     "Notes",
     "Source"
   ]

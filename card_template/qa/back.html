@@ -15,9 +15,6 @@
     </header>
     <article>
       {{Front}}
-      {{#Hint}}
-      <a href="" class="hint_underline hint-revealed-text" onclick="toggleHint(this)">提示：{{Hint}}</a>
-      {{/Hint}}
       <hr>
       {{Back}}
       <div class="navigation">
@@ -179,17 +176,6 @@
     let show_footer_detail = document.getElementById("show_footer");
     console.log("show_footer: ", localStorage.getItem("show_footer"));
     show_footer_detail.open = localStorage.getItem("show_footer") === "true";
-  }
-  function toggleHint(ele) {
-    if (ele.classList.contains('hint-hidden-text')) {
-      ele.textContent = `提示：{{Hint}}`;
-      ele.classList.remove('hint-hidden-text');
-      ele.classList.add('hint-revealed-text');
-    } else if (ele.classList.contains('hint-revealed-text')) {
-      ele.textContent = '[查看提示]';
-      ele.classList.remove('hint-revealed-text');
-      ele.classList.add('hint-hidden-text');
-    }
   }
 
   function go_prev() {

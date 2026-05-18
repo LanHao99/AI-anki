@@ -44,21 +44,18 @@ class QACard(Card):
         self,
         question: str = "",
         answer: str = "",
-        hint: str = "",
         remark: str = "",
         tags: Optional[List[str]] = None,
     ):
         super().__init__({}, tags)
         self.question = question
         self.answer = answer
-        self.hint = hint
         self.remark = remark
 
     def to_anki_fields(self) -> Dict[str, str]:
         return {
             "Front": self.question,
             "Back": self.answer,
-            "Hint": self.hint,
             "Notes": self.remark,
             "Source": "",
         }
@@ -144,7 +141,6 @@ class CardFactory:
             return QACard(
                 question=fields.get("question", ""),
                 answer=fields.get("answer", ""),
-                hint=fields.get("hint", ""),
                 remark=fields.get("remark", ""),
                 tags=tags,
             )
