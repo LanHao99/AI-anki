@@ -6,6 +6,7 @@ function free_guess_init() {
     let final_html_content = "";
     const targetDiv = document.querySelector("#qa");
     const text = targetDiv.innerHTML;
+    cloze_regex.lastIndex = 0;
     while ((matches = cloze_regex.exec(text)) !== null) {
         let index = matches[1];
         let content = matches[2];
