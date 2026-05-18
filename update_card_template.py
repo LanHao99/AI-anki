@@ -66,12 +66,14 @@ def update_existing_model(data: Dict[str, Any]) -> None:
     # 更新模板 front/back
     invoke(
         "updateModelTemplates",
-        model={"name": model_name},
-        templates={
-            template_name: {
-                "Front": front,
-                "Back": back,
-            }
+        model={
+            "name": model_name,
+            "templates": {
+                template_name: {
+                    "Front": front,
+                    "Back": back,
+                }
+            },
         },
     )
     print(f"    front/back 已更新")
@@ -79,8 +81,10 @@ def update_existing_model(data: Dict[str, Any]) -> None:
     # 更新 CSS
     invoke(
         "updateModelStyling",
-        model={"name": model_name},
-        css=css,
+        model={
+            "name": model_name,
+            "css": css,
+        },
     )
     print(f"    CSS 已更新")
 

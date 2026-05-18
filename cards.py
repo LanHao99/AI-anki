@@ -85,8 +85,6 @@ class ClozeCard(Card):
             "Note": self.remark,
             "Source": "",
             "Back": "",
-            "Mode": "",
-            "Index": "",
         }
 
 

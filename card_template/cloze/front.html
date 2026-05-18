@@ -109,35 +109,9 @@
     var flags = new Array();
     localStorage.setItem("idx", idx);
     localStorage.setItem("cloze_ids", cloze_ids);
-    var mode = "{{Mode}}";
     function init() {
         // 挖空
-        switch (mode) {
-            case "free_guess": {
-                free_guess_init();
-                break;
-            }
-            case "mask_one_guess_one": {
-                mask_one_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_one": {
-                mask_all_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_all": {
-                mask_all_guess_all_init();
-                break;
-            }
-            case "mask_one_guess_one_multi": {
-                mask_one_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-            case "mask_all_guess_one_multi": {
-                mask_all_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-        }
+        free_guess_init();
         initializeConfig();
 
         // 主题
@@ -198,109 +172,18 @@
     }
     init();
     function go_next() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of document.querySelectorAll(".cloze")) {
-                if (ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
+        for (const ele of document.querySelectorAll(".cloze")) {
             if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) => {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) => {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele == null || ele == undefined) {
-                return;
-            }
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) => {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) => {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
     function go_prev() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-                if (!ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) => {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) => {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) => {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) => {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+        for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+            if (!ele.classList.contains("activated")) {
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
