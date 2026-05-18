@@ -45,6 +45,10 @@ def load_template(folder: str) -> Dict[str, Any]:
     with open(folder_path / "style.css", "r", encoding="utf-8") as f:
         css = f.read()
 
+    # 读取可选的共享 script.js
+    script_path = folder_path / "script.js"
+    script = script_path.read_text(encoding="utf-8") if script_path.exists() else ""
+
     return {
         "model_name": meta["model_name"],
         "template_name": meta.get("template_name", "Card 1"),
@@ -52,15 +56,29 @@ def load_template(folder: str) -> Dict[str, Any]:
         "front": front,
         "back": back,
         "css": css,
+        "script": script,
     }
+
+
+def inject_shared_script(html: str, script: str) -> str:
+    """将共享 JS 注入到 HTML 末尾（若存在）"""
+    if not script.strip():
+        return html
+    # 去掉 script.js 可能自带的 <script> / </script> 包裹，避免嵌套
+    cleaned = script.strip()
+    if cleaned.startswith("<script>"):
+        cleaned = cleaned[len("<script>"):]
+    if cleaned.endswith("</script>"):
+        cleaned = cleaned[:-len("</script>")]
+    return html.strip() + f"\n<script>\n{cleaned.strip()}\n</script>\n"
 
 
 def update_existing_model(data: Dict[str, Any]) -> None:
     """更新已存在的模型：front/back/css"""
     model_name = data["model_name"]
     template_name = data["template_name"]
-    front = data["front"]
-    back = data["back"]
+    front = inject_shared_script(data["front"], data.get("script", ""))
+    back = inject_shared_script(data["back"], data.get("script", ""))
     css = data["css"]
 
     # 更新模板 front/back
@@ -97,8 +115,8 @@ def create_new_model(data: Dict[str, Any]) -> None:
         templates=[
             {
                 "name": data["template_name"],
-                "front": data["front"],
-                "back": data["back"],
+                "front": inject_shared_script(data["front"], data.get("script", "")),
+                "back": inject_shared_script(data["back"], data.get("script", "")),
             }
         ],
         css=data["css"],
