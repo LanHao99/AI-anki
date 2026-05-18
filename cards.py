@@ -79,7 +79,7 @@ class ClozeCard(Card):
     def to_anki_fields(self) -> Dict[str, str]:
         return {
             "Front": self.question,
-            "Note": self.remark,
+            "Notes": self.remark,
             "Source": "",
             "Back": "",
         }
