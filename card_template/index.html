@@ -1482,9 +1482,35 @@ table {
     var flags = new Array();
     localStorage.setItem("idx", idx);
     localStorage.setItem("cloze_ids", cloze_ids);
+    var mode = "{{Mode}}";
     function init() {
         // 挖空
-        free_guess_init();
+        switch (mode) {
+            case "free_guess": {
+                free_guess_init();
+                break;
+            }
+            case "mask_one_guess_one": {
+                mask_one_guess_one_init();
+                break;
+            }
+            case "mask_all_guess_one": {
+                mask_all_guess_one_init();
+                break;
+            }
+            case "mask_all_guess_all": {
+                mask_all_guess_all_init();
+                break;
+            }
+            case "mask_one_guess_one_multi": {
+                mask_one_guess_one_multi_init(`{{Index}}`);
+                break;
+            }
+            case "mask_all_guess_one_multi": {
+                mask_all_guess_one_multi_init(`{{Index}}`);
+                break;
+            }
+        }
         initializeConfig();
 
         // 主题
@@ -1545,18 +1571,109 @@ table {
     }
     init();
     function go_next() {
-        for (const ele of document.querySelectorAll(".cloze")) {
+        const targetDiv = document.querySelector("#qa");
+        if (mode === "free_guess" || mode === "mask_all_guess_all") {
+            for (const ele of document.querySelectorAll(".cloze")) {
+                if (ele.classList.contains("activated")) {
+                    ele.classList.toggle("activated");
+                    break;
+                }
+            }
+        } else if (mode === "mask_all_guess_one") {
+            let ele = document.querySelector(".cloze");
             if (ele.classList.contains("activated")) {
-                ele.classList.toggle("activated");
-                break;
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let cur_cloze_id = ele.getAttribute("cloze_id");
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", next_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === next_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze2 activated";
+                    }
+                })
+            }
+        } else if (mode === "mask_one_guess_one") {
+            let cur_cloze_id = "";
+            cur_cloze_id = localStorage.getItem("cur_cloze_id");
+            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
+            if (ele == null || ele == undefined) {
+                return;
+            }
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", next_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === next_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze";
+                    }
+                })
             }
         }
     }
     function go_prev() {
-        for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-            if (!ele.classList.contains("activated")) {
-                ele.classList.toggle("activated");
-                break;
+        const targetDiv = document.querySelector("#qa");
+        if (mode === "free_guess" || mode === "mask_all_guess_all") {
+            for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+                if (!ele.classList.contains("activated")) {
+                    ele.classList.toggle("activated");
+                    break;
+                }
+            }
+        } else if (mode === "mask_all_guess_one") {
+            let ele = document.querySelector(".cloze");
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let cur_cloze_id = ele.getAttribute("cloze_id");
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", prev_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === prev_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze2 activated";
+                    }
+                })
+            }
+        } else if (mode === "mask_one_guess_one") {
+            let cur_cloze_id = "";
+            cur_cloze_id = localStorage.getItem("cur_cloze_id");
+            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", prev_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === prev_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze";
+                    }
+                })
             }
         }
     }
@@ -1593,246 +1710,7 @@ table {
 		}
 		document.addEventListener("keyup", keyboardHandler, { once: true });
 
-&lt;/script&gt;
-&lt;script&gt;
-// 定义配置项的默认值，方便管理
-
-var configDefaults = {
-    "dark_mode": false,
-    "show_deck": true,
-    "show_tag": true,
-    "show_time": true,
-};
-
-// 监听器用于处理所有复选框的变更
-function handleCheckboxChange(event) {
-    console.log(event);
-    const checkbox = event.target;
-    const configKey = checkbox.dataset.configKey;
-    const isChecked = checkbox.checked;
-    localStorage.setItem(configKey, isChecked.toString());
-
-    console.log({
-        configKey, isChecked
-    });
-
-    if (configKey === "dark_mode") {
-        console.log("dark mode");
-        let ele = document.querySelector("html");
-
-        if (isChecked) {
-            ele.setAttribute("data-theme", "dark");
-        }
-
-        else {
-            ele.setAttribute("data-theme", "light");
-        }
-    }
-
-    else if (configKey === "show_deck") {
-
-        if (isChecked) {
-            document.getElementById("deck_container").style.display = "flex";
-            document.getElementById("deck_container_fallback").style.display = "none";
-        }
-
-        else {
-            document.getElementById("deck_container").style.display = "none";
-            document.getElementById("deck_container_fallback").style.display = "flex";
-        }
-    }
-
-    else if (configKey === "show_tag") {
-        if (isChecked) {
-            document.getElementById("tag_container").style.display = "flex";
-        }
-
-        else {
-            document.getElementById("tag_container").style.display = "none";
-        }
-    }
-
-    else if (configKey === "show_time") {
-        if (isChecked) {
-            document.getElementById("time_container").style.display = "flex";
-        }
-
-        else {
-            document.getElementById("time_container").style.display = "none";
-        }
-    }
-}
-
-function checkAndSetTheme() {
-    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
-        return;
-    }
-
-    const htmlElement = document.querySelector("html");
-    const bodyElement = document.querySelector("body");
-
-    if (!htmlElement || !bodyElement) {
-        console.error("HTML or Body element not found!");
-        return;
-    }
-
-    const nightModeClasses = ["night-mode",
-        "night_mode",
-        "nightMode"];
-
-    // 检查 html 元素
-    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
-
-    // 检查 body 元素
-    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
-
-    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
-    const isDarkMode = isHtmlNightMode || isBodyNightMode;
-
-    if (isDarkMode) {
-        console.log("dark");
-        htmlElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("dark_mode", true);
-    }
-
-    else {
-        console.log("light");
-        htmlElement.setAttribute("data-theme", "light");
-        localStorage.setItem("dark_mode", false);
-    }
-}
-
-// 初始化配置
-function initializeConfig() {
-    checkAndSetTheme();
-    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
-
-    configCheckboxes.forEach(checkbox =&gt; {
-        const configKey = checkbox.dataset.configKey;
-        let storedValue = localStorage.getItem(configKey);
-        // 根据不同的配置项，解析 localStorage 中的值
-        if (storedValue === null) {
-            // 如果 localStorage 中没有该项，使用默认值
-            checkbox.checked = configDefaults[configKey];
-            localStorage.setItem(configKey, configDefaults[configKey]);
-        }
-
-        else {
-            checkbox.checked = storedValue === "true";
-        }
-        console.log(configKey, checkbox.checked)
-
-        // 添加事件监听器
-        checkbox.addEventListener("change", handleCheckboxChange);
-
-        if (configKey === "show_deck") {
-            if (checkbox.checked) {
-                document.getElementById("deck_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("deck_container").style.display = "none";
-            }
-        }
-
-        else if (configKey === "show_tag") {
-            if (checkbox.checked) {
-                document.getElementById("tag_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("tag_container").style.display = "none";
-            }
-        }
-
-        else if (configKey === "show_time") {
-            if (checkbox.checked) {
-                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                if (interval_id &gt; 0) {
-                    clearInterval(interval_id);
-                }
-
-                document.getElementById("time_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display = "none";
-            }
-        }
-    });
-
-    // 绑定关闭按钮事件
-    const closeBtn = document.getElementById("close-config-btn");
-
-    if (closeBtn) {
-        closeBtn.addEventListener("click", () =&gt; {
-            const dialog = document.getElementById("config-dialog");
-
-            if (dialog) {
-                dialog.close();
-            }
-        });
-    }
-}
-
-
-function toggleConfig() {
-    console.log("toggleConfig");
-    const configDialog = document.getElementById('config-dialog');
-
-    if (configDialog.open) {
-        configDialog.close();
-    }
-
-    else {
-        configDialog.showModal();
-    }
-}
-
-&lt;/script &gt;
-    
-        var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
-
-        function free_guess_init() {
-            let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-        let content = matches[2];
-        let start = matches.index;
-        let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-        final_html_content += `${text.slice(pos, start)}`
-            }
-        let cloze_id = `c${index}`;
-        let span = document.createElement("span");
-        span.setAttribute("cloze_id", cloze_id);
-        span.innerHTML = content;
-        span.className = "cloze activated";
-        final_html_content += span.outerHTML;
-        last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-        final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                ele.classList.toggle("activated");
-            })
-        }
-        });
-    }
-&lt;/script&gt;
-</textarea>
+&lt;/script&gt;</textarea>
     </div>
     <div class="code-block">
       <h4>back.html <span class="copy-btn" onclick="copyText('back-code-1')">复制</span></h4>
@@ -1959,40 +1837,177 @@ function toggleConfig() {
             eyeClosed = document.getElementById('eyeClosed');
         eyeClosed.style.display = 'flex';
         eyeOpen.style.display = 'none';
-        let matches;
-        let last_pos = 0;
-        final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
+        switch (`{{Mode}}`) {
+            case "mask_all_guess_one_multi": {
+                let matches;
+                let last_pos = 0;
+                final_html_content = "";
+                const targetDiv = document.querySelector("#qa");
+                const text = targetDiv.innerHTML;
+                const target_index = "{{Index}}";
+                while ((matches = cloze_regex.exec(text)) !== null) {
+                    let index = matches[1];
+                    let content = matches[2];
+                    let start = matches.index;
+                    let end = start + matches[0].length;
+                    if (start &gt;= last_pos) {
+                        let pos = Math.max(0, last_pos - 1);
+                        final_html_content += `${text.slice(pos, start)}`
+                    }
+                    let cloze_id = `c${index}`;
+                    span = document.createElement("span");
+                    span.setAttribute("cloze_id", cloze_id);
+                    if (cloze_id === target_index) {
+                        span.className = "cloze";
+                    } else {
+                        span.className = "cloze2 activated";
+                    }
+                    span.innerHTML = content;
+                    final_html_content += span.outerHTML;
+                    last_pos = end + 1;
+                }
+                if (text.length &gt;= last_pos) {
+                    let pos = Math.max(0, last_pos - 1);
+                    final_html_content += `${text.slice(pos, text.length)}`
+                }
+                targetDiv.innerHTML = final_html_content;
+                document.querySelectorAll(".cloze").forEach(ele =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    ele.onclick = () =&gt; {
+                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                            ele.classList.toggle("activated");
+                        })
+                    }
+                });
+                break;
             }
-            let span = document.createElement("span");
-            span.className = "cloze";
-            span.setAttribute("cloze_id", `c${index}`);
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
+            case "mask_one_guess_one_multi": {
+                let matches;
+                let last_pos = 0;
+                final_html_content = "";
+                const targetDiv = document.querySelector("#qa");
+                const text = targetDiv.innerHTML;
+                const target_index = "{{Index}}";
+                while ((matches = cloze_regex.exec(text)) !== null) {
+                    let index = matches[1];
+                    let content = matches[2];
+                    let start = matches.index;
+                    let end = start + matches[0].length;
+                    if (start &gt;= last_pos) {
+                        let pos = Math.max(0, last_pos - 1);
+                        final_html_content += `${text.slice(pos, start)}`
+                    }
+                    let cloze_id = `c${index}`;
+                    let span = document.createElement("span");
+                    span.setAttribute("cloze_id", cloze_id);
+                    if (cloze_id === target_index) {
+                        span.className = "cloze";
+                        span.innerHTML = content;
+                        span.onclick = () =&gt; {
+                            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                                ele.classList.toggle("activated");
+                            })
+                        }
+                    } span.innerHTML = content;
+                    final_html_content += span.outerHTML;
+                    last_pos = end + 1;
+                }
+                if (text.length &gt;= last_pos) {
+                    let pos = Math.max(0, last_pos - 1);
+                    final_html_content += `${text.slice(pos, text.length)}`
+                }
+                targetDiv.innerHTML = final_html_content;
+                document.querySelectorAll(".cloze").forEach(ele =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    ele.onclick = () =&gt; {
+                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                            ele.classList.toggle("activated");
+                        })
+                    }
+                });
+                break;
             }
-        });
+            case "mask_all_guess_one": {
+                let matches;
+                let last_pos = 0;
+                final_html_content = "";
+                const targetDiv = document.querySelector("#qa");
+                const text = targetDiv.innerHTML;
+                let target_index = cur_cloze_id;
+                while ((matches = cloze_regex.exec(text)) !== null) {
+                    let index = matches[1];
+                    let content = matches[2];
+                    let start = matches.index;
+                    let end = start + matches[0].length;
+                    if (start &gt;= last_pos) {
+                        let pos = Math.max(0, last_pos - 1);
+                        final_html_content += `${text.slice(pos, start)}`
+                    }
+                    let cloze_id = `c${index}`;
+                    let span = document.createElement("span");
+                    span.setAttribute("cloze_id", cloze_id);
+                    if (cloze_id === target_index) {
+                        span.className = "cloze";
+                    } else {
+                        span.className = "cloze2 activated";
+                    }
+                    span.innerHTML = content;
+                    final_html_content += span.outerHTML;
+                    last_pos = end + 1;
+                }
+                if (text.length &gt;= last_pos) {
+                    let pos = Math.max(0, last_pos - 1);
+                    final_html_content += `${text.slice(pos, text.length)}`
+                }
+                targetDiv.innerHTML = final_html_content;
+                document.querySelectorAll(".cloze").forEach(ele =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    ele.onclick = () =&gt; {
+                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                            ele.classList.toggle("activated");
+                        })
+                    }
+                });
+                break;
+            }
+            default: {
+                let matches;
+                let last_pos = 0;
+                final_html_content = "";
+                const targetDiv = document.querySelector("#qa");
+                const text = targetDiv.innerHTML;
+                while ((matches = cloze_regex.exec(text)) !== null) {
+                    let index = matches[1];
+                    let content = matches[2];
+                    let start = matches.index;
+                    let end = start + matches[0].length;
+                    if (start &gt;= last_pos) {
+                        let pos = Math.max(0, last_pos - 1);
+                        final_html_content += `${text.slice(pos, start)}`
+                    }
+                    let span = document.createElement("span");
+                    span.className = "cloze";
+                    span.setAttribute("cloze_id", `c${index}`);
+                    span.innerHTML = content;
+                    final_html_content += span.outerHTML;
+                    last_pos = end + 1;
+                }
+                if (text.length &gt;= last_pos) {
+                    let pos = Math.max(0, last_pos - 1);
+                    final_html_content += `${text.slice(pos, text.length)}`
+                }
+                targetDiv.innerHTML = final_html_content;
+                document.querySelectorAll(".cloze").forEach(ele =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    ele.onclick = () =&gt; {
+                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                            ele.classList.toggle("activated");
+                        })
+                    }
+                });
+                break;
+            }
+        }
     }
 
     function init() {
@@ -2055,18 +2070,109 @@ function toggleConfig() {
     }
     init();
     function go_next() {
-        for (const ele of document.querySelectorAll(".cloze")) {
+        const targetDiv = document.querySelector("#qa");
+        if (mode === "free_guess" || mode === "mask_all_guess_all") {
+            for (const ele of document.querySelectorAll(".cloze")) {
+                if (ele.classList.contains("activated")) {
+                    ele.classList.toggle("activated");
+                    break;
+                }
+            }
+        } else if (mode === "mask_all_guess_one") {
+            let ele = document.querySelector(".cloze");
             if (ele.classList.contains("activated")) {
-                ele.classList.toggle("activated");
-                break;
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let cur_cloze_id = ele.getAttribute("cloze_id");
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", next_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === next_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze2 activated";
+                    }
+                })
+            }
+        } else if (mode === "mask_one_guess_one") {
+            let cur_cloze_id = "";
+            cur_cloze_id = localStorage.getItem("cur_cloze_id");
+            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
+            if (ele == null || ele == undefined) {
+                return;
+            }
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", next_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === next_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze";
+                    }
+                })
             }
         }
     }
     function go_prev() {
-        for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-            if (!ele.classList.contains("activated")) {
-                ele.classList.toggle("activated");
-                break;
+        const targetDiv = document.querySelector("#qa");
+        if (mode === "free_guess" || mode === "mask_all_guess_all") {
+            for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+                if (!ele.classList.contains("activated")) {
+                    ele.classList.toggle("activated");
+                    break;
+                }
+            }
+        } else if (mode === "mask_all_guess_one") {
+            let ele = document.querySelector(".cloze");
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let cur_cloze_id = ele.getAttribute("cloze_id");
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", prev_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === prev_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze2 activated";
+                    }
+                })
+            }
+        } else if (mode === "mask_one_guess_one") {
+            let cur_cloze_id = "";
+            cur_cloze_id = localStorage.getItem("cur_cloze_id");
+            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
+            if (ele.classList.contains("activated")) {
+                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            } else {
+                let idx = cloze_ids.indexOf(cur_cloze_id);
+                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
+                localStorage.setItem("cur_cloze_id", prev_cloze_id);
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    let cloze_id = ele.getAttribute("cloze_id");
+                    if (cloze_id === prev_cloze_id) {
+                        ele.className = "cloze activated";
+                    } else {
+                        ele.className = "cloze";
+                    }
+                })
             }
         }
     }
@@ -2074,7 +2180,7 @@ function toggleConfig() {
         const eyeOpen = document.getElementById('eyeOpen'),
             eyeClosed = document.getElementById('eyeClosed');
         if (eyeOpen.style.display === 'none') {
-            for (const ele of document.querySelectorAll(".cloze")) {
+            for (const ele of Array.from(document.querySelectorAll(".cloze,.cloze2"))) {
                 if (!ele.classList.contains("activated")) {
                     ele.classList.toggle("activated");
                 }
@@ -2082,7 +2188,7 @@ function toggleConfig() {
             eyeOpen.style.display = 'flex';
             eyeClosed.style.display = 'none';
         } else {
-            for (const ele of document.querySelectorAll(".cloze")) {
+            for (const ele of Array.from(document.querySelectorAll(".cloze,.cloze2"))) {
                 if (ele.classList.contains("activated")) {
                     ele.classList.toggle("activated");
                 }
@@ -2101,250 +2207,12 @@ function toggleConfig() {
     			}
     			document.addEventListener("keyup", keyboardHandler, { once: true });
 		}
-		document.addEventListener("keyup", keyboardHandler, { once: true });&lt;/script&gt;
-&lt;script&gt;
-// 定义配置项的默认值，方便管理
-
-var configDefaults = {
-    "dark_mode": false,
-    "show_deck": true,
-    "show_tag": true,
-    "show_time": true,
-};
-
-// 监听器用于处理所有复选框的变更
-function handleCheckboxChange(event) {
-    console.log(event);
-    const checkbox = event.target;
-    const configKey = checkbox.dataset.configKey;
-    const isChecked = checkbox.checked;
-    localStorage.setItem(configKey, isChecked.toString());
-
-    console.log({
-        configKey, isChecked
-    });
-
-    if (configKey === "dark_mode") {
-        console.log("dark mode");
-        let ele = document.querySelector("html");
-
-        if (isChecked) {
-            ele.setAttribute("data-theme", "dark");
-        }
-
-        else {
-            ele.setAttribute("data-theme", "light");
-        }
-    }
-
-    else if (configKey === "show_deck") {
-
-        if (isChecked) {
-            document.getElementById("deck_container").style.display = "flex";
-            document.getElementById("deck_container_fallback").style.display = "none";
-        }
-
-        else {
-            document.getElementById("deck_container").style.display = "none";
-            document.getElementById("deck_container_fallback").style.display = "flex";
-        }
-    }
-
-    else if (configKey === "show_tag") {
-        if (isChecked) {
-            document.getElementById("tag_container").style.display = "flex";
-        }
-
-        else {
-            document.getElementById("tag_container").style.display = "none";
-        }
-    }
-
-    else if (configKey === "show_time") {
-        if (isChecked) {
-            document.getElementById("time_container").style.display = "flex";
-        }
-
-        else {
-            document.getElementById("time_container").style.display = "none";
-        }
-    }
-}
-
-function checkAndSetTheme() {
-    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
-        return;
-    }
-
-    const htmlElement = document.querySelector("html");
-    const bodyElement = document.querySelector("body");
-
-    if (!htmlElement || !bodyElement) {
-        console.error("HTML or Body element not found!");
-        return;
-    }
-
-    const nightModeClasses = ["night-mode",
-        "night_mode",
-        "nightMode"];
-
-    // 检查 html 元素
-    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
-
-    // 检查 body 元素
-    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
-
-    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
-    const isDarkMode = isHtmlNightMode || isBodyNightMode;
-
-    if (isDarkMode) {
-        console.log("dark");
-        htmlElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("dark_mode", true);
-    }
-
-    else {
-        console.log("light");
-        htmlElement.setAttribute("data-theme", "light");
-        localStorage.setItem("dark_mode", false);
-    }
-}
-
-// 初始化配置
-function initializeConfig() {
-    checkAndSetTheme();
-    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
-
-    configCheckboxes.forEach(checkbox =&gt; {
-        const configKey = checkbox.dataset.configKey;
-        let storedValue = localStorage.getItem(configKey);
-        // 根据不同的配置项，解析 localStorage 中的值
-        if (storedValue === null) {
-            // 如果 localStorage 中没有该项，使用默认值
-            checkbox.checked = configDefaults[configKey];
-            localStorage.setItem(configKey, configDefaults[configKey]);
-        }
-
-        else {
-            checkbox.checked = storedValue === "true";
-        }
-        console.log(configKey, checkbox.checked)
-
-        // 添加事件监听器
-        checkbox.addEventListener("change", handleCheckboxChange);
-
-        if (configKey === "show_deck") {
-            if (checkbox.checked) {
-                document.getElementById("deck_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("deck_container").style.display = "none";
-            }
-        }
-
-        else if (configKey === "show_tag") {
-            if (checkbox.checked) {
-                document.getElementById("tag_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("tag_container").style.display = "none";
-            }
-        }
-
-        else if (configKey === "show_time") {
-            if (checkbox.checked) {
-                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                if (interval_id &gt; 0) {
-                    clearInterval(interval_id);
-                }
-
-                document.getElementById("time_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display = "none";
-            }
-        }
-    });
-
-    // 绑定关闭按钮事件
-    const closeBtn = document.getElementById("close-config-btn");
-
-    if (closeBtn) {
-        closeBtn.addEventListener("click", () =&gt; {
-            const dialog = document.getElementById("config-dialog");
-
-            if (dialog) {
-                dialog.close();
-            }
-        });
-    }
-}
-
-
-function toggleConfig() {
-    console.log("toggleConfig");
-    const configDialog = document.getElementById('config-dialog');
-
-    if (configDialog.open) {
-        configDialog.close();
-    }
-
-    else {
-        configDialog.showModal();
-    }
-}
-
-&lt;/script &gt;
-    
-        var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
-
-        function free_guess_init() {
-            let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-        let content = matches[2];
-        let start = matches.index;
-        let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-        final_html_content += `${text.slice(pos, start)}`
-            }
-        let cloze_id = `c${index}`;
-        let span = document.createElement("span");
-        span.setAttribute("cloze_id", cloze_id);
-        span.innerHTML = content;
-        span.className = "cloze activated";
-        final_html_content += span.outerHTML;
-        last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-        final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                ele.classList.toggle("activated");
-            })
-        }
-        });
-    }
-&lt;/script&gt;
-</textarea>
+		document.addEventListener("keyup", keyboardHandler, { once: true });ipt&gt;</textarea>
     </div>
     <div class="code-block">
       <h4>style.css <span class="copy-btn" onclick="copyText('css-code-1')">复制</span></h4>
-      <textarea id="css-code-1" class="code-area" readonly>.card {
+      <textarea id="css-code-1" class="code-area" readonly>&lt;style&gt;
+.card {
     font-family: -apple-system-font, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif;
     font-size: 20px;
     text-align: left;
@@ -2487,6 +2355,39 @@ span.cloze.activated:hover::after {
     opacity: 1;
 }
 
+span.cloze2 {
+    margin: 0 0.3em;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-weight: 600;
+    border-bottom: 1px solid var(--pico-form-element-invalid-active-border-color);
+    background-color: var(--pico-background-color);
+}
+
+span.cloze2.activated {
+    color: transparent;
+}
+
+span.cloze2.activated::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1em;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+span.cloze2.activated:hover::after {
+    opacity: 1;
+}
+
+
+
 table {
     border-collapse: collapse;
 }
@@ -2592,7 +2493,458 @@ mark.magenta {
     flex: 1;
     display: inline-block;
 }
-</textarea>
+&lt;/style&gt;
+
+&lt;script&gt;
+// 定义配置项的默认值，方便管理
+
+var configDefaults= {
+    "dark_mode": false,
+    "show_deck": true,
+    "show_tag": true,
+    "show_time": true,
+};
+
+// 监听器用于处理所有复选框的变更
+function handleCheckboxChange(event) {
+    console.log(event);
+    const checkbox=event.target;
+    const configKey=checkbox.dataset.configKey;
+    const isChecked=checkbox.checked;
+    localStorage.setItem(configKey, isChecked.toString());
+
+    console.log({
+        configKey, isChecked
+    });
+
+if (configKey==="dark_mode") {
+    console.log("dark mode");
+    let ele=document.querySelector("html");
+
+    if (isChecked) {
+        ele.setAttribute("data-theme", "dark");
+    }
+
+    else {
+        ele.setAttribute("data-theme", "light");
+    }
+}
+
+else if (configKey==="show_deck") {
+
+    if (isChecked) {
+        document.getElementById("deck_container").style.display="flex";
+        document.getElementById("deck_container_fallback").style.display="none";
+    }
+
+    else {
+        document.getElementById("deck_container").style.display="none";
+        document.getElementById("deck_container_fallback").style.display="flex";
+    }
+}
+
+else if (configKey==="show_tag") {
+    if (isChecked) {
+        document.getElementById("tag_container").style.display="flex";
+    }
+
+    else {
+        document.getElementById("tag_container").style.display="none";
+    }
+}
+
+else if (configKey==="show_time") {
+    if (isChecked) {
+        document.getElementById("time_container").style.display="flex";
+    }
+
+    else {
+        document.getElementById("time_container").style.display="none";
+    }
+}
+}
+
+function checkAndSetTheme() {
+    if(localStorage.getItem("dark_mode")==="false" || localStorage.getItem("dark_mode")==="true") {
+        return;
+    }
+
+    const htmlElement=document.querySelector("html");
+    const bodyElement=document.querySelector("body");
+
+    if ( !htmlElement || !bodyElement) {
+        console.error("HTML or Body element not found!");
+        return;
+    }
+
+    const nightModeClasses=["night-mode",
+    "night_mode",
+    "nightMode"];
+
+    // 检查 html 元素
+    const isHtmlNightMode=nightModeClasses.some(className=&gt; htmlElement.classList.contains(className));
+
+    // 检查 body 元素
+    const isBodyNightMode=nightModeClasses.some(className=&gt; bodyElement.classList.contains(className));
+
+    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+    const isDarkMode=isHtmlNightMode || isBodyNightMode;
+
+    if (isDarkMode) {
+        console.log("dark");
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dark_mode", true);
+    }
+
+    else {
+        console.log("light");
+        htmlElement.setAttribute("data-theme", "light");
+        localStorage.setItem("dark_mode", false);
+    }
+}
+
+// 初始化配置
+function initializeConfig() {
+    checkAndSetTheme();
+    const configCheckboxes=document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+
+    configCheckboxes.forEach(checkbox=&gt; {
+            const configKey=checkbox.dataset.configKey;
+            let storedValue=localStorage.getItem(configKey);
+        // 根据不同的配置项，解析 localStorage 中的值
+        if (storedValue===null) {
+            // 如果 localStorage 中没有该项，使用默认值
+            checkbox.checked=configDefaults[configKey];
+            localStorage.setItem(configKey, configDefaults[configKey]);
+        }
+
+        else {
+            checkbox.checked=storedValue==="true";
+        }
+        console.log(configKey,checkbox.checked)
+
+        // 添加事件监听器
+        checkbox.addEventListener("change", handleCheckboxChange);
+
+        if (configKey==="show_deck") {
+            if (checkbox.checked) {
+                document.getElementById("deck_container").style.display="flex";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display="none";
+            }
+        }
+
+        else if (configKey==="show_tag") {
+            if (checkbox.checked) {
+                document.getElementById("tag_container").style.display="flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display="none";
+            }
+        }
+
+        else if (configKey==="show_time") {
+            if (checkbox.checked) {
+                let interval_id=Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                if (interval_id &gt; 0) {
+                    clearInterval(interval_id);
+                }
+
+                document.getElementById("time_container").style.display="flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display="none";
+            }
+        }
+    });
+
+// 绑定关闭按钮事件
+const closeBtn=document.getElementById("close-config-btn");
+
+if (closeBtn) {
+    closeBtn.addEventListener("click", ()=&gt; {
+            const dialog=document.getElementById("config-dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
+}
+}
+
+
+function toggleConfig() {
+    console.log("toggleConfig");
+    const configDialog=document.getElementById('config-dialog');
+
+    if (configDialog.open) {
+        configDialog.close();
+    }
+
+    else {
+        configDialog.showModal();
+    }
+}
+
+&lt;/script&gt;
+&lt;script&gt;
+    var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
+
+    function free_guess_init() {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let cloze_id = `c${index}`;
+            let span = document.createElement("span");
+            span.setAttribute("cloze_id", cloze_id);
+            span.innerHTML = content;
+            span.className = "cloze activated";
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+        });
+    }
+    function mask_one_guess_one_multi_init(target_index) {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let cloze_id = `c${index}`;
+            let span = document.createElement("span");
+            span.setAttribute("cloze_id", cloze_id);
+            if (cloze_id === target_index) {
+                span.className = "cloze activated";
+            }
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+        });
+    }
+    function mask_all_guess_one_multi_init(target_index) {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let cloze_id = `c${index}`;
+            let span = document.createElement("span");
+            span.setAttribute("cloze_id", cloze_id);
+            if (cloze_id === target_index) {
+                span.className = "cloze activated";
+            } else {
+                span.className = "cloze2 activated";
+            }
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze, .cloze2").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+        });
+    }
+    function mask_all_guess_all_init() {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        const target_index = "{{Index}}";
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let span = document.createElement("span");
+            span.setAttribute("cloze_id", "c1");
+            span.className = "cloze activated";
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+        });
+    }
+    function mask_one_guess_one_init() {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let span = document.createElement("span");
+            let cloze_id = `c${index}`;
+            span.setAttribute("cloze_id", cloze_id);
+            if (!cloze_ids.includes(cloze_id)) {
+                cloze_ids.push(cloze_id)
+            }
+            span.className = "cloze";
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+            if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
+                ele.className = "cloze activated";
+                localStorage.setItem("cur_cloze_id", cloze_ids[0]);
+            }
+        });
+    }
+    function mask_all_guess_one_init() {
+        let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        const target_index = "{{Index}}";
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
+            }
+            let cloze_id = `c${index}`;
+            let span = document.createElement("span");
+            span.setAttribute("cloze_id", cloze_id);
+            if (!cloze_ids.includes(cloze_id)) {
+                cloze_ids.push(cloze_id);
+            }
+            span.className = "cloze";
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze, .cloze2").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+            if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
+                ele.className = "cloze activated";
+                if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
+                    ele.className = "cloze activated";
+                    localStorage.setItem("cur_cloze_id", cloze_ids[0]);
+                }
+            } else {
+                ele.className = "cloze2 activated";
+            }
+        });
+    }
+
+&lt;/script&gt;</textarea>
     </div>
   </div>
 

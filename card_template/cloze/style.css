@@ -1,3 +1,4 @@
+<style>
 .card {
     font-family: -apple-system-font, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif;
     font-size: 20px;
@@ -141,6 +142,39 @@ span.cloze.activated:hover::after {
     opacity: 1;
 }
 
+span.cloze2 {
+    margin: 0 0.3em;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-weight: 600;
+    border-bottom: 1px solid var(--pico-form-element-invalid-active-border-color);
+    background-color: var(--pico-background-color);
+}
+
+span.cloze2.activated {
+    color: transparent;
+}
+
+span.cloze2.activated::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1em;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+span.cloze2.activated:hover::after {
+    opacity: 1;
+}
+
+
+
 table {
     border-collapse: collapse;
 }
@@ -246,3 +280,4 @@ mark.magenta {
     flex: 1;
     display: inline-block;
 }
+</style>
