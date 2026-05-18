@@ -1,6 +1,6 @@
 """
-Kevin 系列 Anki 模板的完整定义
-包含 Kevin Choice Card v3、Kevin Text QA Card v3、Kevin Text Cloze v5
+LanHao 系列 Anki 模板的完整定义
+包含 LanHao Choice v1、LanHao Text QA v1、LanHao Text Cloze v1
 """
 
 from typing import Dict, List, Any
@@ -63,7 +63,7 @@ COMMON_CSS = """
 """
 
 # ============================================================
-# 1. Kevin Choice Card v3
+# 1. LanHao Choice v1
 # ============================================================
 CHOICE_CSS = COMMON_CSS + """
 /* ---------- 题干 ---------- */
@@ -301,7 +301,7 @@ CHOICE_BACK = """
 """
 
 # ============================================================
-# 2. Kevin Text QA Card v3
+# 2. LanHao Text QA v1
 # ============================================================
 QA_CSS = COMMON_CSS + """
 /* ---------- Q/A 区域 ---------- */
@@ -397,7 +397,7 @@ QA_BACK = """
 """
 
 # ============================================================
-# 3. Kevin Text Cloze v5
+# 3. LanHao Text Cloze v1
 # ============================================================
 CLOZE_CSS = COMMON_CSS + """
 /* ---------- 正文区域 ---------- */
@@ -480,7 +480,7 @@ CLOZE_BACK = """
 # ============================================================
 
 MODEL_CONFIGS: Dict[str, Dict[str, Any]] = {
-    "Kevin Choice Card v3": {
+    "LanHao Choice v1": {
         "fields": ["Question", "Options", "Correct", "Explanation", "Extra", "Source", "Image", "Tags"],
         "css": CHOICE_CSS,
         "templates": [
@@ -488,7 +488,7 @@ MODEL_CONFIGS: Dict[str, Dict[str, Any]] = {
         ],
         "model_type": "standard",
     },
-    "Kevin Text QA Card v3": {
+    "LanHao Text QA v1": {
         "fields": ["Question", "Answer", "Extra", "Source", "Image", "Tags"],
         "css": QA_CSS,
         "templates": [
@@ -496,13 +496,13 @@ MODEL_CONFIGS: Dict[str, Dict[str, Any]] = {
         ],
         "model_type": "standard",
     },
-    "Kevin Text Cloze v5": {
+    "LanHao Text Cloze v1": {
         "fields": ["Text", "Extra", "Source", "Tags"],
         "css": CLOZE_CSS,
         "templates": [
             {"name": "Cloze", "front": CLOZE_FRONT, "back": CLOZE_BACK}
         ],
-        "model_type": "cloze",
+        "model_type": "standard",
     },
 }
 

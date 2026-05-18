@@ -1,6 +1,6 @@
 """
 模板实时预览工具
-从 Anki 导出 Kevin 模板，生成独立的 HTML 预览文件，
+从 Anki 导出 LanHao 模板，生成独立的 HTML 预览文件，
 可在浏览器中实时编辑字段内容和模板代码并立即看到效果。
 """
 
@@ -108,7 +108,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anki Kevin 模板实时预览</title>
+<title>Anki LanHao 模板实时预览</title>
 <style>
   * {{ box-sizing: border-box; }}
   body {{
@@ -179,7 +179,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body>
-<h1>Anki Kevin 模板实时预览工具</h1>
+<h1>Anki LanHao 模板实时预览工具</h1>
 <p style="color:#666;font-size:14px;margin-bottom:16px;">
   左侧编辑字段内容和模板代码，点击「渲染预览」即可在右侧查看效果。
   修改不会回写到 Anki，仅用于本地调试样式。
@@ -331,9 +331,9 @@ def generate_preview_html(models_info: list) -> str:
 
 def main():
     model_names = [
-        "Kevin Text QA Card v3",
-        "Kevin Text Cloze v5",
-        "Kevin Choice Card v3",
+        "LanHao Text QA v1",
+        "LanHao Text Cloze v1",
+        "LanHao Choice v1",
     ]
 
     print("从 Anki 获取模板信息...")

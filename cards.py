@@ -1,6 +1,6 @@
 """
 卡片领域模型
-定义 Card 基类、Kevin 模板专用子类、以及工厂方法
+定义 Card 基类、LanHao 模板专用子类、以及工厂方法
 """
 
 from abc import ABC, abstractmethod
@@ -36,9 +36,9 @@ class Card(ABC):
 
 
 class QACard(Card):
-    """QA 问答卡片 → Kevin Text QA Card v3"""
+    """QA 问答卡片 → LanHao Text QA v1"""
 
-    model_name = "Kevin Text QA Card v3"
+    model_name = "LanHao Text QA v1"
 
     def __init__(
         self,
@@ -65,9 +65,9 @@ class QACard(Card):
 
 
 class ClozeCard(Card):
-    """Cloze 填空卡片 → Kevin Text Cloze v5"""
+    """Cloze 填空卡片 → LanHao Text Cloze v1"""
 
-    model_name = "Kevin Text Cloze v5"
+    model_name = "LanHao Text Cloze v1"
 
     def __init__(
         self,
@@ -84,7 +84,6 @@ class ClozeCard(Card):
             "Front": self.question,
             "Note": self.remark,
             "Source": "",
-            "ID": "",
             "Back": "",
             "Mode": "",
             "Index": "",
@@ -92,9 +91,9 @@ class ClozeCard(Card):
 
 
 class ChoiceCard(Card):
-    """Choice 选择卡片 → Kevin Choice Card v3"""
+    """Choice 选择卡片 → LanHao Choice v1"""
 
-    model_name = "Kevin Choice Card v3"
+    model_name = "LanHao Choice v1"
 
     def __init__(
         self,

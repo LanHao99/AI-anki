@@ -1,5 +1,5 @@
 """
-从 Anki 导出 Kevin 模板到 template_preview/ 目录，
+从 Anki 导出 LanHao 模板到 card_template/ 目录，
 并生成可独立打开的 index.html 预览文件。
 """
 
@@ -12,9 +12,9 @@ ANKI_CONNECT_URL = "http://127.0.0.1:8765"
 BASE_DIR = Path(__file__).parent
 
 MAPPINGS = {
-    "qa": "Kevin Text QA Card v3",
-    "cloze": "Kevin Text Cloze v5",
-    "choice": "Kevin Choice Card v3",
+    "qa": "LanHao Text QA v1",
+    "cloze": "LanHao Text Cloze v1",
+    "choice": "LanHao Choice v1",
 }
 
 
@@ -172,7 +172,7 @@ def generate_index_html(models_data: list) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anki Kevin 模板预览</title>
+<title>Anki LanHao 模板预览</title>
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
@@ -272,7 +272,7 @@ def generate_index_html(models_data: list) -> str:
 </style>
 </head>
 <body>
-<h1>Anki Kevin 模板实时预览</h1>
+<h1>Anki LanHao 模板实时预览</h1>
 <p class="subtitle">
   左侧为从 Anki 导出的原始模板文件，可直接复制粘贴回 Anki 编辑器。下方可修改字段 JSON 并实时渲染。
 </p>
@@ -370,7 +370,7 @@ for (let i = 0; i < MODELS.length; i++) {{
 
 
 def main():
-    print("从 Anki 导出 Kevin 模板...")
+    print("从 Anki 导出 LanHao 模板...")
     print("-" * 40)
 
     models_data = []

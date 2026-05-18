@@ -12,7 +12,7 @@ from json_to_anki import import_cards
 
 def main():
     parser = argparse.ArgumentParser(
-        description="将 JSON 卡片导入到 Anki Kevin 模板"
+        description="将 JSON 卡片导入到 Anki LanHao 模板"
     )
     parser.add_argument("json_file", help="JSON 卡片文件路径")
     parser.add_argument("--deck", "-d", default="JSON导入", help="目标牌组名称")

@@ -1,8 +1,7 @@
 {
-  "model_name": "Kevin Text Cloze v5",
+  "model_name": "LanHao Text Cloze v1",
   "template_name": "Card 1",
   "fields": [
-    "ID",
     "Front",
     "Back",
     "Mode",
