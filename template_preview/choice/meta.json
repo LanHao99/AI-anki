@@ -1,0 +1,13 @@
+{
+  "model_name": "Kevin Choice Card v3",
+  "template_name": "Card 1",
+  "fields": [
+    "Question",
+    "Options",
+    "Answers",
+    "Remarks",
+    "Notes",
+    "Source",
+    "Extra"
+  ]
+}

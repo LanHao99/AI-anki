@@ -1,0 +1,11 @@
+{
+  "model_name": "Kevin Text QA Card v3",
+  "template_name": "Card 1",
+  "fields": [
+    "Front",
+    "Back",
+    "Hint",
+    "Notes",
+    "Source"
+  ]
+}

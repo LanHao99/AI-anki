@@ -1,0 +1,13 @@
+{
+  "model_name": "Kevin Text Cloze v5",
+  "template_name": "Card 1",
+  "fields": [
+    "ID",
+    "Front",
+    "Back",
+    "Mode",
+    "Index",
+    "Source",
+    "Note"
+  ]
+}

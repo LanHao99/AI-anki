@@ -1,21 +1,6 @@
 """
 JSON 卡片导入器
 将 JSON 格式的卡片批量导入到 Anki 的 Kevin 模板中
-
-JSON 格式：
-[
-  {
-    "type": "qa" | "cloze" | "choice",
-    "fields": {
-      "question": "...",
-      "answer": "...",
-      "options": "...",
-      "hint": "...",
-      "remark": "..."
-    },
-    "tags": ["tag1", "tag2"]
-  }
-]
 """
 
 import json
@@ -41,10 +26,12 @@ class Card(ABC):
 
     model_name: str = ""
 
+    """构造函数，要求传入内容"""
     def __init__(self, fields: Dict[str, str], tags: Optional[List[str]] = None):
         self.fields = fields
         self.tags = tags or []
 
+    """抽象方法：子类必须实现将内容映射到 Anki 字段的逻辑"""
     @abstractmethod
     def to_anki_fields(self) -> Dict[str, str]:
         """返回映射到 Anki 模板字段的字典"""

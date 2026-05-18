@@ -1,0 +1,251 @@
+<link rel="stylesheet" href="__pico.blue.min.css">
+<section>
+  <article>
+    <header style="padding: 0 0.5em;">
+      <div class="row">
+        <span id="deck_container" style="display: none;"></span>
+        <span id="deck_container_fallback" style="display: none;">问答题</span>
+        <a onclick="toggleConfig()" style="cursor: pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="#6c757d" viewBox="0 0 512 512">
+            <path
+              d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" />
+          </svg>
+        </a>
+      </div>
+    </header>
+    <article>
+      {{Front}}
+      {{#Hint}}
+      <a href="" class="hint_underline hint-revealed-text" onclick="toggleHint(this)">提示：{{Hint}}</a>
+      {{/Hint}}
+      <hr>
+      {{Back}}
+      <div class="navigation">
+        <a href="javascript:void(0);" class="nav-btn" id="prevMaskBtn" title="Previous (J)"
+          onclick="go_prev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg></a>
+
+        <a href="javascript:void(0);" id="preview_btn" class="nav-btn" id="toggleAllBtn" title="Toggle All"
+          onclick="preview_toggle()"><svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg><svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:none;">
+            <path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+            </path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg></a>
+          
+        <a href="javascript:void(0);" class="nav-btn" id="nextMaskBtn" title="Next (K)" onclick="go_next()"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg></a>
+      </div>
+      <footer>
+        <details id="show_footer">
+          <summary onclick="localStorage.setItem('show_footer', !document.getElementById('show_footer').open);">
+            <div style="display: inline-block;">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512">
+                <path
+                  d="M 256 32 Q 317 33 368 62 L 368 62 L 368 62 Q 419 92 450 144 Q 480 197 480 256 Q 480 315 450 368 Q 419 420 368 450 Q 317 479 256 480 Q 195 479 144 450 Q 93 420 62 368 Q 32 315 32 256 Q 32 197 62 144 Q 93 92 144 62 Q 195 33 256 32 L 256 32 Z M 256 512 Q 326 511 384 478 L 384 478 L 384 478 Q 442 444 478 384 Q 512 323 512 256 Q 512 189 478 128 Q 442 68 384 34 Q 326 1 256 0 Q 186 1 128 34 Q 70 68 34 128 Q 0 189 0 256 Q 0 323 34 384 Q 70 444 128 478 Q 186 511 256 512 L 256 512 Z M 208 352 Q 193 353 192 368 Q 193 383 208 384 L 304 384 L 304 384 Q 319 383 320 368 Q 319 353 304 352 L 272 352 L 272 352 L 272 240 L 272 240 Q 271 225 256 224 L 216 224 L 216 224 Q 201 225 200 240 Q 201 255 216 256 L 240 256 L 240 256 L 240 352 L 240 352 L 208 352 L 208 352 Z M 256 184 Q 278 182 280 160 Q 278 138 256 136 Q 234 138 232 160 Q 234 182 256 184 L 256 184 Z" />
+              </svg>
+            </div>
+          </summary>
+          <div id="source_container" style="display: none;">
+          </div>
+          <div id="tag_container" style="display: none;">
+          </div>
+          <div id="time_container" style="display: none;">00:00
+          </div>
+        </details>
+      </footer>
+    </article>
+    {{#Notes}}
+    <article>
+      <div class="heading">笔记</div>
+      <hr>
+      <div id="notes" class="container-fluid">{{Notes}}</div>
+    </article>
+    {{/Notes}}
+  </article>
+</section>
+
+<dialog id="config-dialog" class="modal" style="backdrop-filter: blur(0.05rem);">
+  <article>
+    <header>
+      <button aria-label="Close" rel="prev" onclick="toggleConfig()"></button>
+      <p>
+        <svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512">
+          <path
+            d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" />
+        </svg>
+        <strong> 配置</strong>
+      </p>
+    </header>
+    <section>
+      <section class="row">
+        <label for="dark_mode">暗黑模式</label>
+        <input id="dark_mode" type="checkbox" role="switch" data-config-key="dark_mode" />
+      </section>
+      <section class="row">
+        <label for="show_deck">显示牌组</label>
+        <input id="show_deck" type="checkbox" role="switch" data-config-key="show_deck" />
+      </section>
+      <section class="row">
+        <label for="show_tag">显示标签</label>
+        <input id="show_tag" type="checkbox" role="switch" data-config-key="show_tag" />
+      </section>
+      <section class="row">
+        <label for="show_source">显示出处</label>
+        <input id="show_source" type="checkbox" role="switch" data-config-key="show_source" />
+      </section>
+      <section class="row">
+        <label for="show_time">显示用时</label>
+        <input id="show_time" type="checkbox" role="switch" data-config-key="show_time" />
+      </section>
+    </section>
+  </article>
+</dialog>
+
+<script>
+  initializeConfig();
+  initializeFreeGuess();
+  function init() {
+    // 主题
+    let is_dark_mode = localStorage.getItem("dark_mode") ?? "false";
+    let ele = document.querySelector("html");
+    if (is_dark_mode === "true") {
+      ele.setAttribute("data-theme", "dark");
+    } else {
+      ele.setAttribute("data-theme", "light");
+    }
+
+    // 挖空显示按钮
+    var view_btn = document.getElementById("preview_btn");
+    var eles = document.querySelectorAll("span.cloze");
+    if (eles.length > 0) {
+      view_btn.style.display = "flex";
+    } else {
+      view_btn.style.display = "none";
+    }
+
+    // 显示牌组
+    let deck_container = document.getElementById("deck_container");
+    let deck_container_fallback = document.getElementById("deck_container_fallback");
+    let deck = "{{Deck}}";
+    deck_container.innerText = `${deck.replaceAll("::", " / ")}`;
+    if (localStorage.getItem("show_deck") === "true") {
+      deck_container.style.display = "flex";
+      deck_container_fallback.style.display = "none";
+    } else {
+      deck_container_fallback.style.display = "flex";
+      deck_container.style.display = "none";
+    }
+    // 显示标签
+    let tag_container = document.getElementById("tag_container");
+    let tags = `{{Tags}}`;
+    if (tags.trim() !== "") {
+      const tagArray = tags.split(' ').map(tag => tag.trim()).filter(tag => tag !== ""); // 过滤掉空字符串
+      const tagSpans = tagArray.map(tag => `<span class="tag">${tag}</span>`).join('');
+      tag_container.innerHTML = `${tagSpans}`;
+    } else {
+      tag_container.innerHTML = "暂无标签";
+    }
+    // 显示出处
+    let source_container = document.getElementById("source_container");
+    let source = `{{Source}}`.trim();
+    source_container.innerHTML = source;
+    if (localStorage.getItem("show_source") === "true" && source !== "") {
+      source_container.style.display = "flex";
+    } else {
+      source_container.style.display = "none";
+    }
+    // 显示用时
+    let time_container = document.getElementById("time_container");
+    // 清除定时器
+    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+    if (interval_id > 0) {
+      clearInterval(interval_id);
+    }
+    let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
+    let minutes = Math.floor(total_seconds / 60);
+    let seconds = total_seconds % 60;
+    time_container.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    let show_footer_detail = document.getElementById("show_footer");
+    console.log("show_footer: ", localStorage.getItem("show_footer"));
+    show_footer_detail.open = localStorage.getItem("show_footer") === "true";
+  }
+  function toggleHint(ele) {
+    if (ele.classList.contains('hint-hidden-text')) {
+      ele.textContent = `提示：{{Hint}}`;
+      ele.classList.remove('hint-hidden-text');
+      ele.classList.add('hint-revealed-text');
+    } else if (ele.classList.contains('hint-revealed-text')) {
+      ele.textContent = '[查看提示]';
+      ele.classList.remove('hint-revealed-text');
+      ele.classList.add('hint-hidden-text');
+    }
+  }
+
+  function go_prev() {
+    const targetDiv = document.querySelector("#qa");
+    for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+      if (!ele.classList.contains("activated")) {
+        ele.classList.toggle("activated");
+        break;
+      }
+    }
+  }
+  
+  function go_next() {
+    const targetDiv = document.querySelector("#qa");
+    for (const ele of document.querySelectorAll(".cloze")) {
+      if (ele.classList.contains("activated")) {
+        ele.classList.toggle("activated");
+        break;
+      }
+    }
+  }
+  
+  function preview_toggle() {
+    let btn = document.querySelector('#preview_btn');
+    const eyeOpen = document.getElementById('eyeOpen'),
+      eyeClosed = document.getElementById('eyeClosed');
+    if (eyeOpen.style.display === 'none') {
+      document.querySelectorAll("span.cloze").forEach(ele => {
+        if (!ele.classList.contains("activated")) {
+          ele.classList.toggle("activated");
+        }
+      });
+      eyeOpen.style.display = 'flex';
+      eyeClosed.style.display = 'none';
+    } else {
+      document.querySelectorAll("span.cloze").forEach(ele => {
+        if (ele.classList.contains("activated")) {
+          ele.classList.toggle("activated");
+        }
+      });
+      eyeOpen.style.display = 'none';
+      eyeClosed.style.display = 'flex';
+    }
+  }
+  
+  // 绑定快捷键
+  function keyboardHandler(e) {
+      console.log("e.key:", e.key);
+      if (e.key == "ArrowLeft") { // 方向键左
+          go_prev();
+      } else if (e.key == "ArrowRight") { // 方向键右
+          go_next();
+      }
+      document.addEventListener("keyup", keyboardHandler, { once: true });
+  }
+  document.addEventListener("keyup", keyboardHandler, { once: true });
+  
+  init();
+</script>
