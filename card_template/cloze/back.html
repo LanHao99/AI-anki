@@ -14,7 +14,7 @@
             </div>
         </header>
         <article>
-            {{Front}}
+            <div id="q-div">{{Front}}</div>
             <div class="navigation">
                 <a href="javascript:void(0);" class="nav-btn" id="prevMaskBtn" title="Previous (J)"
                     onclick="go_prev()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -114,36 +114,34 @@
         eyeOpen.style.display = 'none';
         let matches;
         let last_pos = 0;
-        final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#q-div");
         const text = targetDiv.innerHTML;
         while ((matches = cloze_regex.exec(text)) !== null) {
             let index = matches[1];
             let content = matches[2];
             let start = matches.index;
             let end = start + matches[0].length;
-            if (start >= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
+            if (start > last_pos) {
+                final_html_content += text.slice(last_pos, start);
             }
             let span = document.createElement("span");
-            span.className = "cloze";
+            span.className = "cloze activated";
             span.setAttribute("cloze_id", `c${index}`);
             span.innerHTML = content;
             final_html_content += span.outerHTML;
-            last_pos = end + 1;
+            last_pos = end;
         }
-        if (text.length >= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
+        if (last_pos < text.length) {
+            final_html_content += text.slice(last_pos);
         }
         targetDiv.innerHTML = final_html_content;
         document.querySelectorAll(".cloze").forEach(ele => {
             let cloze_id = ele.getAttribute("cloze_id");
             ele.onclick = () => {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) => {
-                    ele.classList.toggle("activated");
-                })
+                document.querySelectorAll(`span[cloze_id="${cloze_id}"]`).forEach(el => {
+                    el.classList.toggle("activated");
+                });
             }
         });
     }
