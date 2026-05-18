@@ -1,6 +1,3 @@
-<!-- Author: Kevin2li -->
-<!-- Github: https://github.com/kevin2li/Kevin-Anki-Templates -->
-
 <link rel="stylesheet" href="__pico.blue.min.css">
 <section>
     <article>
@@ -70,7 +67,7 @@
         <article>
             <div class="heading">笔记</div>
             <hr>
-            <div id="notes"class="container-fluid">{{Note}}</div>
+            <div id="notes" class="container-fluid">{{Note}}</div>
         </article>
         {{/Note}}
     </article>
@@ -483,12 +480,12 @@
     }
     // 绑定快捷键
     function keyboardHandler(e) {
-    			console.log("e.key:", e.key);
-    			if (e.key == "ArrowLeft") { // 改为方向键左
-        		go_prev();
-    			} else if (e.key == "ArrowRight") { // 改为方向键右
-        		go_next();
-    			}
-    			document.addEventListener("keyup", keyboardHandler, { once: true });
-		}
-		document.addEventListener("keyup", keyboardHandler, { once: true });ipt>
+        console.log("e.key:", e.key);
+        if (e.key == "ArrowLeft") { // 改为方向键左
+            go_prev();
+        } else if (e.key == "ArrowRight") { // 改为方向键右
+            go_next();
+        }
+        document.addEventListener("keyup", keyboardHandler, { once: true });
+    }
+    document.addEventListener("keyup", keyboardHandler, { once: true }); ipt >
