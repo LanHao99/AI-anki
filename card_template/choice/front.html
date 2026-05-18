@@ -35,8 +35,6 @@
           <div id="tag_container" style="display: none;">
           </div>
           <span id="deck_container" style="display: none;"></span>
-          <div id="time_container" style="display: none;">00:00
-          </div>
         </details>
       </footer>
     </article>
@@ -96,10 +94,6 @@
       <section class="row">
         <label for="show_source">显示出处</label>
         <input id="show_source" type="checkbox" role="switch" data-config-key="show_source" />
-      </section>
-      <section class="row">
-        <label for="show_time">显示用时</label>
-        <input id="show_time" type="checkbox" role="switch" data-config-key="show_time" />
       </section>
     </section>
   </article>
@@ -169,19 +163,6 @@
     } else {
       source_container.style.display = "none";
     }
-    // 显示用时
-    localStorage.setItem("time_elapsed", 0);
-    let timer = setInterval(function () {
-      let time_container = document.getElementById("time_container");
-      let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
-      total_seconds++;
-      let minutes = Math.floor(total_seconds / 60);
-      let seconds = total_seconds % 60;
-      time_container.innerHTML = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-      localStorage.setItem("time_elapsed", total_seconds);
-    }, 1000);
-    localStorage.setItem("timer_interval", timer);
-
     let show_footer_detail = document.getElementById("show_footer");
     console.log("show_footer: ", localStorage.getItem("show_footer"));
     show_footer_detail.open = localStorage.getItem("show_footer") === "true";
@@ -443,7 +424,6 @@ var configDefaults = {
     "dark_mode": false,   // 暗黑模式
     "show_deck": true,    // 显示牌组
     "show_tag": true,    // 显示标签
-    "show_time": true,    // 显示用时
     "show_type": true,    // 显示题型
     "random_option": false,   // 随机选项
     "auto_flip": true,    // 自动翻转
@@ -507,14 +487,6 @@ function handleCheckboxChange(event) {
             document.getElementById("source_container").style.display = "none";
         }
     }
-    else if (configKey === "show_time") {
-        if (isChecked) {
-            document.getElementById("time_container").style.display = "flex";
-        }
-
-        else {
-            document.getElementById("time_container").style.display = "none";
-        }
     }
 }
 
@@ -603,21 +575,6 @@ function initializeConfig() {
             }
         }
 
-        else if (configKey === "show_time") {
-            if (checkbox.checked) {
-                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                if (interval_id > 0) {
-                    clearInterval(interval_id);
-                }
-
-                document.getElementById("time_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display = "none";
-            }
-        }
     });
 
     // 绑定关闭按钮事件

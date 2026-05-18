@@ -31,8 +31,6 @@
                     </div>
                     <div id="tag_container" style="display: none;">
                     </div>
-                    <div id="time_container" style="display: none;">00:00
-                    </div>
                 </details>
             </footer>
         </article>
@@ -68,10 +66,6 @@
             <section class="row">
                 <label for="show_source">显示出处</label>
                 <input id="show_source" type="checkbox" role="switch" data-config-key="show_source" />
-            </section>
-            <section class="row">
-                <label for="show_time">显示用时</label>
-                <input id="show_time" type="checkbox" role="switch" data-config-key="show_time" />
             </section>
         </section>
     </article>
@@ -121,19 +115,6 @@
         } else {
             source_container.style.display = "none";
         }
-        // 显示用时
-        let time_container = document.getElementById("time_container");
-        // 创建定时器，每秒更新一次，格式化为00:00格式，从0秒开始
-        localStorage.setItem("time_elapsed", 0);
-        let timer = setInterval(function () {
-            let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
-            total_seconds++;
-            let minutes = Math.floor(total_seconds / 60);
-            let seconds = total_seconds % 60;
-            time_container.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            localStorage.setItem("time_elapsed", total_seconds);
-        }, 1000);
-        localStorage.setItem("timer_interval", timer);
         let show_footer_detail = document.getElementById("show_footer");
         console.log("show_footer: ", localStorage.getItem("show_footer"));
         show_footer_detail.open = localStorage.getItem("show_footer") === "true";
@@ -148,7 +129,6 @@
         "show_deck": true,
         "show_tag": true,
         "show_source": true,
-        "show_time": true,
     };
 
     // 监听器用于处理所有复选框的变更
@@ -205,15 +185,6 @@
 
             else {
                 document.getElementById("source_container").style.display = "none";
-            }
-        }
-        else if (configKey === "show_time") {
-            if (isChecked) {
-                document.getElementById("time_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display = "none";
             }
         }
     }
@@ -299,22 +270,6 @@
 
                 else {
                     document.getElementById("tag_container").style.display = "none";
-                }
-            }
-
-            else if (configKey === "show_time") {
-                if (checkbox.checked) {
-                    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                    if (interval_id > 0) {
-                        clearInterval(interval_id);
-                    }
-
-                    document.getElementById("time_container").style.display = "flex";
-                }
-
-                else {
-                    document.getElementById("time_container").style.display = "none";
                 }
             }
         });

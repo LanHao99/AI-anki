@@ -4,7 +4,6 @@ var configDefaults= {
     "dark_mode": false,
     "show_deck": true,
     "show_tag": true,
-    "show_time": true,
 };
 
 // 监听器用于处理所有复选框的变更
@@ -55,14 +54,6 @@ else if (configKey==="show_tag") {
     }
 }
 
-else if (configKey==="show_time") {
-    if (isChecked) {
-        document.getElementById("time_container").style.display="flex";
-    }
-
-    else {
-        document.getElementById("time_container").style.display="none";
-    }
 }
 }
 
@@ -148,21 +139,6 @@ function initializeConfig() {
             }
         }
 
-        else if (configKey==="show_time") {
-            if (checkbox.checked) {
-                let interval_id=Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                if (interval_id > 0) {
-                    clearInterval(interval_id);
-                }
-
-                document.getElementById("time_container").style.display="flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display="none";
-            }
-        }
     });
 
 // 绑定关闭按钮事件

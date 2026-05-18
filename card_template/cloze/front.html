@@ -57,8 +57,6 @@
                     <div id="source_container" style="display: none;"></div>
                     <div id="tag_container" style="display: none;">
                     </div>
-                    <div id="time_container" style="display: none;">00:00
-                    </div>
                 </details>
             </footer>
         </article>
@@ -94,10 +92,6 @@
             <section class="row">
                 <label for="show_source">显示出处</label>
                 <input id="show_source" type="checkbox" role="switch" data-config-key="show_source" />
-            </section>
-            <section class="row">
-                <label for="show_time">显示用时</label>
-                <input id="show_time" type="checkbox" role="switch" data-config-key="show_time" />
             </section>
         </section>
     </article>
@@ -154,18 +148,6 @@
         } else {
             source_container.style.display = "none";
         }
-        // 显示用时
-        localStorage.setItem("time_elapsed", 0);
-        let timer = setInterval(function () {
-            let time_container = document.getElementById("time_container");
-            let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
-            total_seconds++;
-            let minutes = Math.floor(total_seconds / 60);
-            let seconds = total_seconds % 60;
-            time_container.innerHTML = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            localStorage.setItem("time_elapsed", total_seconds);
-        }, 1000);
-        localStorage.setItem("timer_interval", timer);
         let show_footer_detail = document.getElementById("show_footer");
         console.log("show_footer: ", localStorage.getItem("show_footer"));
         show_footer_detail.open = localStorage.getItem("show_footer") === "true";
