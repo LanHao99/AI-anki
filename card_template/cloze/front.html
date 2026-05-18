@@ -109,35 +109,9 @@
     var flags = new Array();
     localStorage.setItem("idx", idx);
     localStorage.setItem("cloze_ids", cloze_ids);
-    var mode = "{{Mode}}";
     function init() {
         // 挖空
-        switch (mode) {
-            case "free_guess": {
-                free_guess_init();
-                break;
-            }
-            case "mask_one_guess_one": {
-                mask_one_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_one": {
-                mask_all_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_all": {
-                mask_all_guess_all_init();
-                break;
-            }
-            case "mask_one_guess_one_multi": {
-                mask_one_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-            case "mask_all_guess_one_multi": {
-                mask_all_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-        }
+        free_guess_init();
         initializeConfig();
 
         // 主题
