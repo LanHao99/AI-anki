@@ -4,8 +4,6 @@
   "fields": [
     "Front",
     "Back",
-    "Mode",
-    "Index",
     "Source",
     "Notes"
   ]
