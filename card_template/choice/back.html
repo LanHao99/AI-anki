@@ -283,14 +283,6 @@
 
       <section class="row">
 
-        <label for="show_tag">填空模式</label>
-
-        <input id="cloze_mode" type="checkbox" role="switch" data-config-key="cloze_mode" />
-
-      </section>
-
-      <section class="row">
-
         <label for="dark_mode">暗黑模式</label>
 
         <input id="dark_mode" type="checkbox" role="switch" data-config-key="dark_mode" />
@@ -331,7 +323,7 @@
 
   var play_sound = document.getElementById("play_sound");
 
-  var cloze_mode = document.getElementById("cloze_mode");
+
 
   var night_mode = document.getElementById("dark_mode");
 
@@ -361,39 +353,7 @@
 
 
 
-  cloze_mode.onchange = function () {
 
-    localStorage.setItem("cloze_mode", cloze_mode.checked);
-
-    update_type();
-
-    if (cloze_mode.checked) {
-
-      updateClozes();
-
-    } else {
-
-      var choice_div = document.getElementById("choice_div");
-
-      choice_div.style.display = "block";
-
-      var q_options_div = document.getElementById("q-options");
-
-      q_options_div.style.display = "block";
-
-      var q_cloze_div = document.getElementById("q-clozes");
-
-      q_cloze_div.style.display = "none";
-
-      show_answers();
-
-      updateOptions();
-
-      updateStats();
-
-    }
-
-  }
 
   function update_type() {
 
@@ -403,29 +363,21 @@
 
     var show_type = eval(localStorage.getItem("show_type"));
 
-    if (!eval(localStorage.getItem("cloze_mode"))) {
+    if (show_type) {
 
-      if (show_type) {
+      if (answers.length > 1) {
 
-        if (answers.length > 1) {
-
-          q_type.innerText = "多选题";
-
-        } else {
-
-          q_type.innerText = "单选题";
-
-        }
+        q_type.innerText = "多选题";
 
       } else {
 
-        q_type.innerText = "选择题";
+        q_type.innerText = "单选题";
 
       }
 
     } else {
 
-      q_type.innerText = "填空题";
+      q_type.innerText = "选择题";
 
     }
 
@@ -433,31 +385,17 @@
 
   function init() {
 
-    console.log("cloze_mode: ", eval(localStorage.getItem("cloze_mode")));
+    show_answers();
 
-    // 非填空模式
+    updateOptions();
 
-    if (!eval(localStorage.getItem("cloze_mode"))) {
+    updateStats();
 
-      show_answers();
+    // 选项还原
 
-      updateOptions();
+    if (eval(localStorage.getItem("random_option"))) {
 
-      updateStats();
-
-      // 选项还原
-
-      if (eval(localStorage.getItem("random_option"))) {
-
-        document.getElementById("recover_order").style.display = "block";
-
-      }
-
-    } else {
-
-      // 填空模式
-
-      updateClozes();
+      document.getElementById("recover_order").style.display = "block";
 
     }
 
@@ -849,78 +787,6 @@
 
 
 
-  function updateClozes() {
-
-    var mask = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
-
-    var correctAnswers = `{{Answers}}`.split("||");
-
-    var choice_div = document.getElementById("choice_div");
-
-    choice_div.style.display = "none";
-
-    var q_options_div = document.getElementById("q-options");
-
-    q_options_div.style.display = "none";
-
-    var q_cloze_div = document.getElementById("q-clozes");
-
-    var options = `{{Options}}`.split("||");
-
-    let final_html_content = "";
-
-    for (let i = 0; i < correctAnswers.length; i++) {
-
-      let option_content = options[parseInt(correctAnswers[i]) - 1];
-
-      let span = document.createElement("span");
-
-      span.setAttribute("cloze_id", `c${i}`);
-
-      span.setAttribute("cloze_text", `${option_content}`);
-
-      span.innerHTML = option_content;
-
-      span.className = "cloze-show";
-
-      final_html_content += `${span.outerHTML}`;
-
-      if (i != correctAnswers.length - 1) final_html_content += "，";
-
-    }
-
-    q_cloze_div.innerHTML = final_html_content;
-
-    document.querySelectorAll(".cloze-hide, .cloze-show").forEach(ele => {
-
-      let cloze_id = ele.getAttribute("cloze_id");
-
-      ele.onclick = () => {
-
-        [].forEach.call(q_cloze_div.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) => {
-
-          if (ele.className === 'cloze-hide') {
-
-            ele.innerHTML = ele.getAttribute("cloze_text");
-
-            ele.className = "cloze-show";
-
-          } else {
-
-            ele.innerHTML = mask;
-
-            ele.className = "cloze-hide";
-
-          }
-
-        })
-
-      }
-
-    });
-
-  }
-
   function resetStatis() {
 
     localStorage.setItem("correct", 0);
@@ -954,7 +820,6 @@
     "auto_flip": true,    // 自动翻转
     "statistics": true,    // 显示统计信息
     "play_sound": true,    // 播放音效
-    "cloze_mode": false,   // 填空模式
     "show_source": true,   // 显示出处
   };
   function handleCheckboxChange(event) {
