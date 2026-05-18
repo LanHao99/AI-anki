@@ -19,196 +19,189 @@ JSON 格式：
 """
 
 import json
-import re
-import sys
+from abc import ABC, abstractmethod
+from collections import defaultdict
 from typing import List, Dict, Any, Optional
 
 from anki_connect import (
-    invoke,
     model_exists,
     create_model,
-    add_note,
     add_notes,
     create_deck,
-    get_deck_names,
 )
-from kevin_templates import get_model_config, list_models
+from kevin_templates import get_model_config
 
 
 # ============================================================
-# 字段映射与转换
+# 卡片基类与子类
 # ============================================================
 
-def convert_cloze_syntax(text: str) -> str:
-    """
-    将 JSON 中的 [[c1::xxx]] 语法转换为 Anki 的 {{c1::xxx}} 语法
-    同时处理 [[c1::text::hint]] 带提示的格式
-    """
-    if not text:
-        return ""
+class Card(ABC):
+    """卡片基类，定义共有属性与行为"""
 
-    # 先处理带 hint 的格式 [[c1::text::hint]]
-    # 内容部分不能包含 ]]
-    pattern_hint = r"\[\[c(\d+)::((?:(?!\]\]).)+?)::((?:(?!\]\]).)+?)\]\]"
-    text = re.sub(
-        pattern_hint,
-        lambda m: f"{{{{c{m.group(1)}::{m.group(2)}::{m.group(3)}}}}}",
-        text,
-    )
+    model_name: str = ""
 
-    # 再处理普通格式 [[c1::text]]
-    # 内容部分不能包含 ]]
-    pattern = r"\[\[c(\d+)::((?:(?!\]\]).)+?)\]\]"
-    text = re.sub(
-        pattern,
-        lambda m: f"{{{{c{m.group(1)}::{m.group(2)}}}}}",
-        text,
-    )
+    def __init__(self, fields: Dict[str, str], tags: Optional[List[str]] = None):
+        self.fields = fields
+        self.tags = tags or []
 
-    return text
-
-
-def convert_cloze_to_html(text: str) -> str:
-    """
-    将 JSON 中的 [[c1::xxx]] 语法转换为 HTML 高亮标签
-    用于 QA 类型的 Answer 字段（QA 模板不支持 Cloze 语法）
-    同时处理 [[c1::text::hint]] 带提示的格式
-    """
-    if not text:
-        return ""
-
-    # 带 hint 的格式：显示内容 + hint 提示
-    pattern_hint = r"\[\[c(\d+)::((?:(?!\]\]).)+?)::((?:(?!\]\]).)+?)\]\]"
-    def replace_hint(m):
-        content = m.group(2)
-        hint = m.group(3)
-        return f'<span class="cloze-highlight" title="提示: {hint}">{content}</span>'
-    text = re.sub(pattern_hint, replace_hint, text)
-
-    # 普通格式
-    pattern = r"\[\[c(\d+)::((?:(?!\]\]).)+?)\]\]"
-    text = re.sub(
-        pattern,
-        lambda m: f'<span class="cloze-highlight">{m.group(2)}</span>',
-        text,
-    )
-
-    return text
-
-
-def format_choice_options(options_str: str) -> str:
-    """
-    将 "选项1||选项2||选项3" 转换为 Anki 格式：
-    A. 选项1
-    B. 选项2
-    C. 选项3
-    """
-    if not options_str:
-        return ""
-    options = [opt.strip() for opt in options_str.split("||") if opt.strip()]
-    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-    lines = []
-    for i, opt in enumerate(options):
-        letter = letters[i] if i < len(letters) else str(i + 1)
-        lines.append(f"{letter}. {opt}")
-    return "\n".join(lines)
-
-
-def answer_index_to_letter(answer: str, options_str: str) -> str:
-    """
-    将答案序号（1-based）转换为字母
-    例如：answer="1", options="a||b||c" → "A"
-    """
-    try:
-        idx = int(answer.strip()) - 1  # 转为 0-based
-        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        if 0 <= idx < len(letters):
-            return letters[idx]
-    except (ValueError, AttributeError):
+    @abstractmethod
+    def to_anki_fields(self) -> Dict[str, str]:
+        """返回映射到 Anki 模板字段的字典"""
         pass
-    return answer.strip().upper()
+
+    def to_anki_note(self) -> Dict[str, Any]:
+        """返回完整的 Anki note 数据结构"""
+        return {
+            "model": self.model_name,
+            "fields": self.to_anki_fields(),
+            "tags": self.tags,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "Card":
+        """工厂方法：根据 type 字段创建对应子类实例"""
+        return CardFactory.create(data)
 
 
-# ============================================================
-# 卡片转换器
-# ============================================================
+class QACard(Card):
+    """QA 问答卡片 → Kevin Text QA Card v3"""
 
-def convert_qa_card(card: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    QA 类型卡片 → Kevin Text QA Card v3
-    已有字段: ['Front', 'Back', 'Hint', 'Notes', 'Source']
-    """
-    fields = card.get("fields", {})
+    model_name = "Kevin Text QA Card v3"
 
-    return {
-        "model": "Kevin Text QA Card v3",
-        "fields": {
-            "Front": fields.get("question", ""),
-            "Back": fields.get("answer", ""),
-            "Hint": fields.get("hint", ""),
-            "Notes": fields.get("remark", ""),
+    def __init__(
+        self,
+        question: str = "",
+        answer: str = "",
+        hint: str = "",
+        remark: str = "",
+        tags: Optional[List[str]] = None,
+    ):
+        super().__init__({}, tags)
+        self.question = question
+        self.answer = answer
+        self.hint = hint
+        self.remark = remark
+
+    def to_anki_fields(self) -> Dict[str, str]:
+        return {
+            "Front": self.question,
+            "Back": self.answer,
+            "Hint": self.hint,
+            "Notes": self.remark,
             "Source": "",
-        },
-        "tags": card.get("tags", []),
-    }
+        }
 
 
-def convert_cloze_card(card: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Cloze 类型卡片 → Kevin Text Cloze v5
-    已有字段: ['ID', 'Front', 'Back', 'Mode', 'Index', 'Source', 'Note']
-    """
-    fields = card.get("fields", {})
+class ClozeCard(Card):
+    """Cloze 填空卡片 → Kevin Text Cloze v5"""
 
-    return {
-        "model": "Kevin Text Cloze v5",
-        "fields": {
-            "Front": fields.get("question", ""),
-            "Note": fields.get("remark", ""),
+    model_name = "Kevin Text Cloze v5"
+
+    def __init__(
+        self,
+        question: str = "",
+        remark: str = "",
+        tags: Optional[List[str]] = None,
+    ):
+        super().__init__({}, tags)
+        self.question = question
+        self.remark = remark
+
+    def to_anki_fields(self) -> Dict[str, str]:
+        return {
+            "Front": self.question,
+            "Note": self.remark,
             "Source": "",
             "ID": "",
             "Back": "",
             "Mode": "",
             "Index": "",
-        },
-        "tags": card.get("tags", []),
-    }
+        }
 
 
-def convert_choice_card(card: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Choice 类型卡片 → Kevin Choice Card v3
-    已有字段: ['Question', 'Options', 'Answers', 'Remarks', 'Notes', 'Source', 'Extra']
-    """
-    fields = card.get("fields", {})
+class ChoiceCard(Card):
+    """Choice 选择卡片 → Kevin Choice Card v3"""
 
-    return {
-        "model": "Kevin Choice Card v3",
-        "fields": {
-            "Question": fields.get("question", ""),
-            "Options": fields.get("options", ""),
-            "Answers": fields.get("answer", ""),
-            "Remarks": fields.get("remark", ""),
+    model_name = "Kevin Choice Card v3"
+
+    def __init__(
+        self,
+        question: str = "",
+        answer: str = "",
+        options: str = "",
+        remark: str = "",
+        tags: Optional[List[str]] = None,
+    ):
+        super().__init__({}, tags)
+        self.question = question
+        self.answer = answer
+        self.options = options
+        self.remark = remark
+
+    def to_anki_fields(self) -> Dict[str, str]:
+        return {
+            "Question": self.question,
+            "Options": self.options,
+            "Answers": self.answer,
+            "Remarks": self.remark,
             "Notes": "",
             "Source": "",
             "Extra": "",
-        },
-        "tags": card.get("tags", []),
+        }
+
+
+class CardFactory:
+    """卡片工厂：根据 JSON 数据创建对应类型的 Card 实例"""
+
+    _registry = {
+        "qa": QACard,
+        "cloze": ClozeCard,
+        "choice": ChoiceCard,
     }
 
+    @classmethod
+    def create(cls, data: Dict[str, Any]) -> Card:
+        card_type = data.get("type", "").lower()
+        card_class = cls._registry.get(card_type)
+        if not card_class:
+            raise ValueError(
+                f"未知的卡片类型: {card_type}。支持: {', '.join(cls._registry.keys())}"
+            )
 
-def convert_card(card: Dict[str, Any]) -> Dict[str, Any]:
-    """根据 type 字段分发到对应的转换器"""
-    card_type = card.get("type", "").lower()
+        fields = data.get("fields", {})
+        tags = data.get("tags", [])
 
-    if card_type == "qa":
-        return convert_qa_card(card)
-    elif card_type == "cloze":
-        return convert_cloze_card(card)
-    elif card_type == "choice":
-        return convert_choice_card(card)
-    else:
-        raise ValueError(f"未知的卡片类型: {card_type}。支持: qa, cloze, choice")
+        # 根据子类构造参数映射字段
+        if card_class is QACard:
+            return QACard(
+                question=fields.get("question", ""),
+                answer=fields.get("answer", ""),
+                hint=fields.get("hint", ""),
+                remark=fields.get("remark", ""),
+                tags=tags,
+            )
+        elif card_class is ClozeCard:
+            return ClozeCard(
+                question=fields.get("question", ""),
+                remark=fields.get("remark", ""),
+                tags=tags,
+            )
+        elif card_class is ChoiceCard:
+            return ChoiceCard(
+                question=fields.get("question", ""),
+                answer=fields.get("answer", ""),
+                options=fields.get("options", ""),
+                remark=fields.get("remark", ""),
+                tags=tags,
+            )
+        else:
+            raise ValueError(f"未处理的卡片类: {card_class}")
+
+    @classmethod
+    def register(cls, type_name: str, card_class: type):
+        """注册新的卡片类型（扩展用）"""
+        cls._registry[type_name] = card_class
 
 
 # ============================================================
@@ -251,48 +244,46 @@ def import_cards(
     """
     # 读取 JSON
     with open(json_path, "r", encoding="utf-8") as f:
-        cards = json.load(f)
+        raw_data = json.load(f)
 
-    if not isinstance(cards, list):
+    if not isinstance(raw_data, list):
         raise ValueError("JSON 根元素必须是数组")
 
-    print(f"共读取 {len(cards)} 张卡片")
+    print(f"共读取 {len(raw_data)} 张卡片")
     print(f"目标牌组: {deck_name}")
 
     # 确保牌组存在
     create_deck(deck_name)
     print(f"✓ 牌组就绪")
 
-    # 确保所有需要的模型都存在
-    needed_models = set()
-    converted_cards = []
+    # 转换为 Card 实例
+    cards: List[Card] = []
     errors = []
 
     print("\n转换卡片...")
-    for i, card in enumerate(cards):
+    for i, data in enumerate(raw_data):
         try:
-            converted = convert_card(card)
-            needed_models.add(converted["model"])
-            converted_cards.append(converted)
+            card = CardFactory.create(data)
+            cards.append(card)
         except Exception as e:
-            errors.append({"index": i, "error": str(e), "card": card})
-            print(f"  ✗ 卡片 #{i+1} 转换失败: {e}")
+            errors.append({"index": i, "error": str(e), "data": data})
+            print(f"  ✗ 卡片 #{i + 1} 转换失败: {e}")
 
-    print(f"✓ 成功转换 {len(converted_cards)} 张")
+    print(f"✓ 成功转换 {len(cards)} 张")
     if errors:
         print(f"✗ 失败 {len(errors)} 张")
 
-    # 创建模型
+    # 确保所有需要的模型都存在
+    needed_models = {card.model_name for card in cards}
     print("\n检查模型...")
     for model_name in needed_models:
         ensure_model_exists(model_name)
 
     # 按模型分组批量导入
     print("\n导入卡片...")
-    from collections import defaultdict
     by_model = defaultdict(list)
-    for c in converted_cards:
-        by_model[c["model"]].append(c)
+    for card in cards:
+        by_model[card.model_name].append(card)
 
     imported = 0
     failed = 0
@@ -300,15 +291,14 @@ def import_cards(
     for model_name, model_cards in by_model.items():
         print(f"\n  [{model_name}] {len(model_cards)} 张")
 
-        # 批量导入
         for i in range(0, len(model_cards), batch_size):
             batch = model_cards[i : i + batch_size]
             notes_data = [
                 {
-                    "fields": c["fields"],
-                    "tags": c["tags"],
+                    "fields": card.to_anki_fields(),
+                    "tags": card.tags,
                 }
-                for c in batch
+                for card in batch
             ]
 
             try:
@@ -316,15 +306,14 @@ def import_cards(
                 success = sum(1 for r in results if r is not None)
                 imported += success
                 failed += len(results) - success
-                print(f"    批次 {i//batch_size + 1}: {success}/{len(results)} 成功")
+                print(f"    批次 {i // batch_size + 1}: {success}/{len(results)} 成功")
             except Exception as e:
-                print(f"    批次 {i//batch_size + 1}: 失败 - {e}")
+                print(f"    批次 {i // batch_size + 1}: 失败 - {e}")
                 failed += len(batch)
 
-    # 统计
     stats = {
-        "total": len(cards),
-        "converted": len(converted_cards),
+        "total": len(raw_data),
+        "converted": len(cards),
         "imported": imported,
         "failed": failed + len(errors),
         "errors": errors,
@@ -359,37 +348,34 @@ def main():
 
     args = parser.parse_args()
 
-    # 读取并转换
     with open(args.json_file, "r", encoding="utf-8") as f:
-        cards = json.load(f)
+        raw_data = json.load(f)
 
-    print(f"读取到 {len(cards)} 张卡片\n")
+    print(f"读取到 {len(raw_data)} 张卡片\n")
 
     if args.preview:
         print("=" * 50)
         print("预览模式（不导入）")
         print("=" * 50)
-        for i, card in enumerate(cards[:5]):  # 只显示前5张
+        for i, data in enumerate(raw_data[:5]):
             try:
-                converted = convert_card(card)
-                print(f"\n--- 卡片 #{i+1} [{converted['model']}] ---")
-                for k, v in converted["fields"].items():
+                card = CardFactory.create(data)
+                note = card.to_anki_note()
+                print(f"\n--- 卡片 #{i + 1} [{note['model']}] ---")
+                for k, v in note["fields"].items():
                     if v:
-                        # 截断过长的内容
                         display = v[:200] + "..." if len(v) > 200 else v
                         print(f"  {k}: {display}")
-                print(f"  tags: {converted['tags']}")
+                print(f"  tags: {note['tags']}")
             except Exception as e:
-                print(f"\n--- 卡片 #{i+1} [ERROR] ---")
+                print(f"\n--- 卡片 #{i + 1} [ERROR] ---")
                 print(f"  错误: {e}")
-        if len(cards) > 5:
-            print(f"\n... 还有 {len(cards)-5} 张卡片未显示")
+        if len(raw_data) > 5:
+            print(f"\n... 还有 {len(raw_data) - 5} 张卡片未显示")
         return
 
-    # 执行导入
     stats = import_cards(args.json_file, args.deck, args.batch)
 
-    # 保存错误日志
     if stats["errors"]:
         error_path = args.json_file.replace(".json", "_errors.json")
         with open(error_path, "w", encoding="utf-8") as f:
