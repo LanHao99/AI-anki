@@ -136,9 +136,6 @@
         &lt;/header&gt;
         &lt;article&gt;
             {{Front}}
-            {{#Hint}}
-            &lt;a class="hint_underline hint-hidden-text" onclick="toggleHint(this)"&gt;查看提示&lt;/a&gt;
-            {{/Hint}}
             &lt;footer&gt;
                 &lt;details id="show_footer"&gt;
                     &lt;summary
@@ -263,517 +260,10 @@
         show_footer_detail.open = localStorage.getItem("show_footer") === "true";
 
     }
-    function toggleHint(ele) {
-        if (ele.classList.contains('hint-hidden-text')) {
-            ele.textContent = `提示：{{Hint}}`;
-            ele.classList.remove('hint-hidden-text');
-            ele.classList.add('hint-revealed-text');
-        } else if (ele.classList.contains('hint-revealed-text')) {
-            ele.textContent = '[查看提示]';
-            ele.classList.remove('hint-revealed-text');
-            ele.classList.add('hint-hidden-text');
-        }
-    }
     init();
-&lt;/script&gt;</textarea>
-    </div>
-    <div class="code-block">
-      <h4>back.html <span class="copy-btn" onclick="copyText('back-code-0')">复制</span></h4>
-      <textarea id="back-code-0" class="code-area" readonly>&lt;link rel="stylesheet" href="__pico.blue.min.css"&gt;
-&lt;section&gt;
-  &lt;article&gt;
-    &lt;header style="padding: 0 0.5em;"&gt;
-      &lt;div class="row"&gt;
-        &lt;span id="deck_container" style="display: none;"&gt;&lt;/span&gt;
-        &lt;span id="deck_container_fallback" style="display: none;"&gt;问答题&lt;/span&gt;
-        &lt;a onclick="toggleConfig()" style="cursor: pointer"&gt;
-          &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="#6c757d" viewBox="0 0 512 512"&gt;
-            &lt;path
-              d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
-          &lt;/svg&gt;
-        &lt;/a&gt;
-      &lt;/div&gt;
-    &lt;/header&gt;
-    &lt;article&gt;
-      {{Front}}
-      {{#Hint}}
-      &lt;a href="" class="hint_underline hint-revealed-text" onclick="toggleHint(this)"&gt;提示：{{Hint}}&lt;/a&gt;
-      {{/Hint}}
-      &lt;hr&gt;
-      {{Back}}
-      &lt;div class="navigation"&gt;
-        &lt;a href="javascript:void(0);" class="nav-btn" id="prevMaskBtn" title="Previous (J)"
-          onclick="go_prev()"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
-            &lt;line x1="19" y1="12" x2="5" y2="12"&gt;&lt;/line&gt;
-            &lt;polyline points="12 19 5 12 12 5"&gt;&lt;/polyline&gt;
-          &lt;/svg&gt;&lt;/a&gt;
-
-        &lt;a href="javascript:void(0);" id="preview_btn" class="nav-btn" id="toggleAllBtn" title="Toggle All"
-          onclick="preview_toggle()"&gt;&lt;svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2"&gt;
-            &lt;path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"&gt;&lt;/path&gt;
-            &lt;circle cx="12" cy="12" r="3"&gt;&lt;/circle&gt;
-          &lt;/svg&gt;&lt;svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            style="display:none;"&gt;
-            &lt;path
-              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"&gt;
-            &lt;/path&gt;
-            &lt;line x1="1" y1="1" x2="23" y2="23"&gt;&lt;/line&gt;
-          &lt;/svg&gt;&lt;/a&gt;
-          
-        &lt;a href="javascript:void(0);" class="nav-btn" id="nextMaskBtn" title="Next (K)" onclick="go_next()"&gt;&lt;svg
-            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
-            &lt;line x1="5" y1="12" x2="19" y2="12"&gt;&lt;/line&gt;
-            &lt;polyline points="12 5 19 12 12 19"&gt;&lt;/polyline&gt;
-          &lt;/svg&gt;&lt;/a&gt;
-      &lt;/div&gt;
-      &lt;footer&gt;
-        &lt;details id="show_footer"&gt;
-          &lt;summary onclick="localStorage.setItem('show_footer', !document.getElementById('show_footer').open);"&gt;
-            &lt;div style="display: inline-block;"&gt;
-              &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
-                &lt;path
-                  d="M 256 32 Q 317 33 368 62 L 368 62 L 368 62 Q 419 92 450 144 Q 480 197 480 256 Q 480 315 450 368 Q 419 420 368 450 Q 317 479 256 480 Q 195 479 144 450 Q 93 420 62 368 Q 32 315 32 256 Q 32 197 62 144 Q 93 92 144 62 Q 195 33 256 32 L 256 32 Z M 256 512 Q 326 511 384 478 L 384 478 L 384 478 Q 442 444 478 384 Q 512 323 512 256 Q 512 189 478 128 Q 442 68 384 34 Q 326 1 256 0 Q 186 1 128 34 Q 70 68 34 128 Q 0 189 0 256 Q 0 323 34 384 Q 70 444 128 478 Q 186 511 256 512 L 256 512 Z M 208 352 Q 193 353 192 368 Q 193 383 208 384 L 304 384 L 304 384 Q 319 383 320 368 Q 319 353 304 352 L 272 352 L 272 352 L 272 240 L 272 240 Q 271 225 256 224 L 216 224 L 216 224 Q 201 225 200 240 Q 201 255 216 256 L 240 256 L 240 256 L 240 352 L 240 352 L 208 352 L 208 352 Z M 256 184 Q 278 182 280 160 Q 278 138 256 136 Q 234 138 232 160 Q 234 182 256 184 L 256 184 Z" /&gt;
-              &lt;/svg&gt;
-            &lt;/div&gt;
-          &lt;/summary&gt;
-          &lt;div id="source_container" style="display: none;"&gt;
-          &lt;/div&gt;
-          &lt;div id="tag_container" style="display: none;"&gt;
-          &lt;/div&gt;
-          &lt;div id="time_container" style="display: none;"&gt;00:00
-          &lt;/div&gt;
-        &lt;/details&gt;
-      &lt;/footer&gt;
-    &lt;/article&gt;
-    {{#Notes}}
-    &lt;article&gt;
-      &lt;div class="heading"&gt;笔记&lt;/div&gt;
-      &lt;hr&gt;
-      &lt;div id="notes" class="container-fluid"&gt;{{Notes}}&lt;/div&gt;
-    &lt;/article&gt;
-    {{/Notes}}
-  &lt;/article&gt;
-&lt;/section&gt;
-
-&lt;dialog id="config-dialog" class="modal" style="backdrop-filter: blur(0.05rem);"&gt;
-  &lt;article&gt;
-    &lt;header&gt;
-      &lt;button aria-label="Close" rel="prev" onclick="toggleConfig()"&gt;&lt;/button&gt;
-      &lt;p&gt;
-        &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
-          &lt;path
-            d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
-        &lt;/svg&gt;
-        &lt;strong&gt; 配置&lt;/strong&gt;
-      &lt;/p&gt;
-    &lt;/header&gt;
-    &lt;section&gt;
-      &lt;section class="row"&gt;
-        &lt;label for="dark_mode"&gt;暗黑模式&lt;/label&gt;
-        &lt;input id="dark_mode" type="checkbox" role="switch" data-config-key="dark_mode" /&gt;
-      &lt;/section&gt;
-      &lt;section class="row"&gt;
-        &lt;label for="show_deck"&gt;显示牌组&lt;/label&gt;
-        &lt;input id="show_deck" type="checkbox" role="switch" data-config-key="show_deck" /&gt;
-      &lt;/section&gt;
-      &lt;section class="row"&gt;
-        &lt;label for="show_tag"&gt;显示标签&lt;/label&gt;
-        &lt;input id="show_tag" type="checkbox" role="switch" data-config-key="show_tag" /&gt;
-      &lt;/section&gt;
-      &lt;section class="row"&gt;
-        &lt;label for="show_source"&gt;显示出处&lt;/label&gt;
-        &lt;input id="show_source" type="checkbox" role="switch" data-config-key="show_source" /&gt;
-      &lt;/section&gt;
-      &lt;section class="row"&gt;
-        &lt;label for="show_time"&gt;显示用时&lt;/label&gt;
-        &lt;input id="show_time" type="checkbox" role="switch" data-config-key="show_time" /&gt;
-      &lt;/section&gt;
-    &lt;/section&gt;
-  &lt;/article&gt;
-&lt;/dialog&gt;
-
+&lt;/script&gt;
 &lt;script&gt;
-  initializeConfig();
-  initializeFreeGuess();
-  function init() {
-    // 主题
-    let is_dark_mode = localStorage.getItem("dark_mode") ?? "false";
-    let ele = document.querySelector("html");
-    if (is_dark_mode === "true") {
-      ele.setAttribute("data-theme", "dark");
-    } else {
-      ele.setAttribute("data-theme", "light");
-    }
-
-    // 挖空显示按钮
-    var view_btn = document.getElementById("preview_btn");
-    var eles = document.querySelectorAll("span.cloze");
-    if (eles.length &gt; 0) {
-      view_btn.style.display = "flex";
-    } else {
-      view_btn.style.display = "none";
-    }
-
-    // 显示牌组
-    let deck_container = document.getElementById("deck_container");
-    let deck_container_fallback = document.getElementById("deck_container_fallback");
-    let deck = "{{Deck}}";
-    deck_container.innerText = `${deck.replaceAll("::", " / ")}`;
-    if (localStorage.getItem("show_deck") === "true") {
-      deck_container.style.display = "flex";
-      deck_container_fallback.style.display = "none";
-    } else {
-      deck_container_fallback.style.display = "flex";
-      deck_container.style.display = "none";
-    }
-    // 显示标签
-    let tag_container = document.getElementById("tag_container");
-    let tags = `{{Tags}}`;
-    if (tags.trim() !== "") {
-      const tagArray = tags.split(' ').map(tag =&gt; tag.trim()).filter(tag =&gt; tag !== ""); // 过滤掉空字符串
-      const tagSpans = tagArray.map(tag =&gt; `&lt;span class="tag"&gt;${tag}&lt;/span&gt;`).join('');
-      tag_container.innerHTML = `${tagSpans}`;
-    } else {
-      tag_container.innerHTML = "暂无标签";
-    }
-    // 显示出处
-    let source_container = document.getElementById("source_container");
-    let source = `{{Source}}`.trim();
-    source_container.innerHTML = source;
-    if (localStorage.getItem("show_source") === "true" &amp;&amp; source !== "") {
-      source_container.style.display = "flex";
-    } else {
-      source_container.style.display = "none";
-    }
-    // 显示用时
-    let time_container = document.getElementById("time_container");
-    // 清除定时器
-    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-    if (interval_id &gt; 0) {
-      clearInterval(interval_id);
-    }
-    let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
-    let minutes = Math.floor(total_seconds / 60);
-    let seconds = total_seconds % 60;
-    time_container.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-    let show_footer_detail = document.getElementById("show_footer");
-    console.log("show_footer: ", localStorage.getItem("show_footer"));
-    show_footer_detail.open = localStorage.getItem("show_footer") === "true";
-  }
-  function toggleHint(ele) {
-    if (ele.classList.contains('hint-hidden-text')) {
-      ele.textContent = `提示：{{Hint}}`;
-      ele.classList.remove('hint-hidden-text');
-      ele.classList.add('hint-revealed-text');
-    } else if (ele.classList.contains('hint-revealed-text')) {
-      ele.textContent = '[查看提示]';
-      ele.classList.remove('hint-revealed-text');
-      ele.classList.add('hint-hidden-text');
-    }
-  }
-
-  function go_prev() {
-    const targetDiv = document.querySelector("#qa");
-    for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-      if (!ele.classList.contains("activated")) {
-        ele.classList.toggle("activated");
-        break;
-      }
-    }
-  }
-  
-  function go_next() {
-    const targetDiv = document.querySelector("#qa");
-    for (const ele of document.querySelectorAll(".cloze")) {
-      if (ele.classList.contains("activated")) {
-        ele.classList.toggle("activated");
-        break;
-      }
-    }
-  }
-  
-  function preview_toggle() {
-    let btn = document.querySelector('#preview_btn');
-    const eyeOpen = document.getElementById('eyeOpen'),
-      eyeClosed = document.getElementById('eyeClosed');
-    if (eyeOpen.style.display === 'none') {
-      document.querySelectorAll("span.cloze").forEach(ele =&gt; {
-        if (!ele.classList.contains("activated")) {
-          ele.classList.toggle("activated");
-        }
-      });
-      eyeOpen.style.display = 'flex';
-      eyeClosed.style.display = 'none';
-    } else {
-      document.querySelectorAll("span.cloze").forEach(ele =&gt; {
-        if (ele.classList.contains("activated")) {
-          ele.classList.toggle("activated");
-        }
-      });
-      eyeOpen.style.display = 'none';
-      eyeClosed.style.display = 'flex';
-    }
-  }
-  
-  // 绑定快捷键
-  function keyboardHandler(e) {
-      console.log("e.key:", e.key);
-      if (e.key == "ArrowLeft") { // 方向键左
-          go_prev();
-      } else if (e.key == "ArrowRight") { // 方向键右
-          go_next();
-      }
-      document.addEventListener("keyup", keyboardHandler, { once: true });
-  }
-  document.addEventListener("keyup", keyboardHandler, { once: true });
-  
-  init();
-&lt;/script&gt;</textarea>
-    </div>
-    <div class="code-block">
-      <h4>style.css <span class="copy-btn" onclick="copyText('css-code-0')">复制</span></h4>
-      <textarea id="css-code-0" class="code-area" readonly>&lt;style&gt;
-
-.card {
-    font-family: -apple-system-font, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif;
-    font-size: 20px;
-    text-align: left;
-    color: var(--pico-color);
-    background-color: var(--pico-background-color);
-}
-body{
-    font-size: 20px;
-    text-align: left;
-}
-html,
-body,
-#content,
-#qa,
-.container {
-    height: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-article{
-    color: var(--pico-color);
-    background-color: var(--pico-background-color);
-}
-#deck_container,
-#deck_container_fallback,
-#tag_container,
-#source_container,
-#time_container {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-size: 0.8em;
-    color: var(--pico-muted-color);
-    margin-top: 0.5em;
-    padding: 4px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-
-#tag_container span.tag {
-    display: inline-block;
-    /* 让 span 可以设置 padding 和 margin */
-    padding: 2px 6px;
-    background-color: #007bff;
-    /* 主要的品牌蓝色 */
-    color: white;
-    border-radius: 4px;
-    /* 圆角 */
-    font-size: 0.8em;
-    font-weight: 500;
-    /* 中等粗细的字体 */
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    /* 添加过渡效果 */
-    cursor: default;
-    /* 默认光标，如果你希望点击可以做些什么，可以改成 pointer */
-    white-space: nowrap;
-    /* 防止标签内的文本换行 */
-}
-
-/* 鼠标悬停时的样式 */
-#tag_container span.tag:hover {
-    background-color: #0056b3;
-    /* 深一点的蓝色 */
-    transform: translateY(-1px);
-    /* 轻微向上移动 */
-}
-
-#time_container::before {
-    content: "用时:";
-    font-weight: bold;
-    color: var(--pico-color);
-    margin-right: 8px;
-    font-size: 1em;
-}
-
-/* 第一个标签前的 "标签:" 文本样式 */
-#tag_container::before {
-    content: "标签:";
-    font-weight: bold;
-    color: var(--pico-color);
-    margin-right: 8px;
-    font-size: 1em;
-}
-
-#source_container::before {
-    content: "出处:";
-    font-weight: bold;
-    color: var(--pico-color);
-    margin-right: 8px;
-    font-size: 1em;
-}
-
-.heading {
-    text-align: left;
-    padding-left: 0.5em;
-    border-left: 4px solid #4891e7;
-    color: var(--pico-color);
-    font-weight: bold;
-}
-
-
-.row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* --- CLOZE (FREE GUESS) STYLES --- */
-span.cloze {
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    font-weight: 600;
-    border-bottom: 1px solid var(--pico-primary-underline);
-}
-
-span.cloze.activated {
-    color: transparent;
-}
-
-span.cloze.activated::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    width: 100%;
-    height: 1em;
-    opacity: 0.85;
-    transition: all 0.3s ease;
-}
-
-span.cloze.activated:hover::after {
-    opacity: 1;
-}
-
-/* --- HINT STYLES --- */
-.hint_underline {
-    display: block;
-    padding: 0 5px;
-    /* text-decoration: underline; */
-    text-decoration-color: var(--pico-primary-underline);
-    text-underline-offset: 3px;
-    cursor: pointer;
-    /* font-weight: bold;  */
-}
-
-.hint-hidden-text {
-    color: var(--pico-primary-underline);
-}
-
-.hint-revealed-text {
-    color: var(--pico-primary-underline);
-    font-weight: normal;
-}
-
-
-/* --- Navigation --- */
-.navigation {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(0.5rem, 2.5vw, 1rem);
-  margin: 16px auto;
-}
-
-.nav-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: clamp(2.1rem, 7vw, 2.4rem);
-  height: clamp(2.1rem, 7vw, 2.4rem);
-  background-color: #4a86e8;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background-color 0.2s, transform 0.1s;
-  text-decoration: none;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-.nav-btn:hover { background-color: #3a76d8; transform: scale(1.05); }
-.nav-btn:active { transform: scale(0.95); }
-
-.nav-btn svg {
-  stroke: white;
-  width: 55%;
-  height: 55%;
-}
-
-
-/* --- MISC STYLES --- */
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 1em 0;
-}
-
-/* 幕布文本样式 */
-.text-color-dark { color: #51565d; }
-.text-color-red { color: #dc2d1e; }
-.text-color-yellow { color: #ffaf38; }
-.text-color-green { color: #75c940; }
-.text-color-blue { color: #3da8f5; }
-.text-color-purple { color: #797ec9; }
-.bold { font-weight: bold; }
-.underline { text-decoration: underline; }
-.strikethrough { text-decoration: line-through !important; }
-.italic { font-style: italic; }
-.highlight-yellow { background-color: #f9f989; }
-.highlight-red { background-color: #f5bdbc; }
-.highlight-blue { background-color: #c5edfd; }
-.highlight-grey { background-color: #d1d3d8; }
-.highlight-olive { background-color: #e4fec1; }
-.highlight-pink { background-color: #f1ccfc; }
-.highlight-cyan { background-color: #cffdde; }
-
-.list-marker { 
-    margin-right: 0.5em; 
-    display: inline-block;
-    min-width: 1.5em;
-    text-align: right;
-    vertical-align: top;
-}
-.list-item {
-    display: flex;
-    align-items: flex-start;
-    margin-bottom: 0.2em;
-}
-.list-content {
-    flex: 1;
-    display: inline-block;
-}
-&lt;/style&gt;
-
-&lt;script&gt;
-    // 定义配置项的默认值，方便管理
+// 定义配置项的默认值，方便管理
     var configDefaults = {
         "dark_mode": false,
         "show_deck": true,
@@ -978,8 +468,6 @@ table {
         }
     }
 
-&lt;/script&gt;
-&lt;script&gt;
     var show_all_clips_flag = true;
     function initializeFreeGuess() {
         const targetDiv = document.querySelector("#qa");
@@ -1054,9 +542,811 @@ table {
         // Flip the flag for the next click
         show_all_clips_flag = !show_all_clips_flag;
     }
+&lt;/script&gt;
+</textarea>
+    </div>
+    <div class="code-block">
+      <h4>back.html <span class="copy-btn" onclick="copyText('back-code-0')">复制</span></h4>
+      <textarea id="back-code-0" class="code-area" readonly>&lt;link rel="stylesheet" href="__pico.blue.min.css"&gt;
+&lt;section&gt;
+  &lt;article&gt;
+    &lt;header style="padding: 0 0.5em;"&gt;
+      &lt;div class="row"&gt;
+        &lt;span id="deck_container" style="display: none;"&gt;&lt;/span&gt;
+        &lt;span id="deck_container_fallback" style="display: none;"&gt;问答题&lt;/span&gt;
+        &lt;a onclick="toggleConfig()" style="cursor: pointer"&gt;
+          &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="#6c757d" viewBox="0 0 512 512"&gt;
+            &lt;path
+              d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
+          &lt;/svg&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;article&gt;
+      {{Front}}
+      &lt;hr&gt;
+      {{Back}}
+      &lt;div class="navigation"&gt;
+        &lt;a href="javascript:void(0);" class="nav-btn" id="prevMaskBtn" title="Previous (J)"
+          onclick="go_prev()"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+            &lt;line x1="19" y1="12" x2="5" y2="12"&gt;&lt;/line&gt;
+            &lt;polyline points="12 19 5 12 12 5"&gt;&lt;/polyline&gt;
+          &lt;/svg&gt;&lt;/a&gt;
+
+        &lt;a href="javascript:void(0);" id="preview_btn" class="nav-btn" id="toggleAllBtn" title="Toggle All"
+          onclick="preview_toggle()"&gt;&lt;svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2"&gt;
+            &lt;path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"&gt;&lt;/path&gt;
+            &lt;circle cx="12" cy="12" r="3"&gt;&lt;/circle&gt;
+          &lt;/svg&gt;&lt;svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:none;"&gt;
+            &lt;path
+              d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"&gt;
+            &lt;/path&gt;
+            &lt;line x1="1" y1="1" x2="23" y2="23"&gt;&lt;/line&gt;
+          &lt;/svg&gt;&lt;/a&gt;
+          
+        &lt;a href="javascript:void(0);" class="nav-btn" id="nextMaskBtn" title="Next (K)" onclick="go_next()"&gt;&lt;svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+            &lt;line x1="5" y1="12" x2="19" y2="12"&gt;&lt;/line&gt;
+            &lt;polyline points="12 5 19 12 12 19"&gt;&lt;/polyline&gt;
+          &lt;/svg&gt;&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;footer&gt;
+        &lt;details id="show_footer"&gt;
+          &lt;summary onclick="localStorage.setItem('show_footer', !document.getElementById('show_footer').open);"&gt;
+            &lt;div style="display: inline-block;"&gt;
+              &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
+                &lt;path
+                  d="M 256 32 Q 317 33 368 62 L 368 62 L 368 62 Q 419 92 450 144 Q 480 197 480 256 Q 480 315 450 368 Q 419 420 368 450 Q 317 479 256 480 Q 195 479 144 450 Q 93 420 62 368 Q 32 315 32 256 Q 32 197 62 144 Q 93 92 144 62 Q 195 33 256 32 L 256 32 Z M 256 512 Q 326 511 384 478 L 384 478 L 384 478 Q 442 444 478 384 Q 512 323 512 256 Q 512 189 478 128 Q 442 68 384 34 Q 326 1 256 0 Q 186 1 128 34 Q 70 68 34 128 Q 0 189 0 256 Q 0 323 34 384 Q 70 444 128 478 Q 186 511 256 512 L 256 512 Z M 208 352 Q 193 353 192 368 Q 193 383 208 384 L 304 384 L 304 384 Q 319 383 320 368 Q 319 353 304 352 L 272 352 L 272 352 L 272 240 L 272 240 Q 271 225 256 224 L 216 224 L 216 224 Q 201 225 200 240 Q 201 255 216 256 L 240 256 L 240 256 L 240 352 L 240 352 L 208 352 L 208 352 Z M 256 184 Q 278 182 280 160 Q 278 138 256 136 Q 234 138 232 160 Q 234 182 256 184 L 256 184 Z" /&gt;
+              &lt;/svg&gt;
+            &lt;/div&gt;
+          &lt;/summary&gt;
+          &lt;div id="source_container" style="display: none;"&gt;
+          &lt;/div&gt;
+          &lt;div id="tag_container" style="display: none;"&gt;
+          &lt;/div&gt;
+          &lt;div id="time_container" style="display: none;"&gt;00:00
+          &lt;/div&gt;
+        &lt;/details&gt;
+      &lt;/footer&gt;
+    &lt;/article&gt;
+    {{#Notes}}
+    &lt;article&gt;
+      &lt;div class="heading"&gt;笔记&lt;/div&gt;
+      &lt;hr&gt;
+      &lt;div id="notes" class="container-fluid"&gt;{{Notes}}&lt;/div&gt;
+    &lt;/article&gt;
+    {{/Notes}}
+  &lt;/article&gt;
+&lt;/section&gt;
+
+&lt;dialog id="config-dialog" class="modal" style="backdrop-filter: blur(0.05rem);"&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;button aria-label="Close" rel="prev" onclick="toggleConfig()"&gt;&lt;/button&gt;
+      &lt;p&gt;
+        &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
+          &lt;path
+            d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
+        &lt;/svg&gt;
+        &lt;strong&gt; 配置&lt;/strong&gt;
+      &lt;/p&gt;
+    &lt;/header&gt;
+    &lt;section&gt;
+      &lt;section class="row"&gt;
+        &lt;label for="dark_mode"&gt;暗黑模式&lt;/label&gt;
+        &lt;input id="dark_mode" type="checkbox" role="switch" data-config-key="dark_mode" /&gt;
+      &lt;/section&gt;
+      &lt;section class="row"&gt;
+        &lt;label for="show_deck"&gt;显示牌组&lt;/label&gt;
+        &lt;input id="show_deck" type="checkbox" role="switch" data-config-key="show_deck" /&gt;
+      &lt;/section&gt;
+      &lt;section class="row"&gt;
+        &lt;label for="show_tag"&gt;显示标签&lt;/label&gt;
+        &lt;input id="show_tag" type="checkbox" role="switch" data-config-key="show_tag" /&gt;
+      &lt;/section&gt;
+      &lt;section class="row"&gt;
+        &lt;label for="show_source"&gt;显示出处&lt;/label&gt;
+        &lt;input id="show_source" type="checkbox" role="switch" data-config-key="show_source" /&gt;
+      &lt;/section&gt;
+      &lt;section class="row"&gt;
+        &lt;label for="show_time"&gt;显示用时&lt;/label&gt;
+        &lt;input id="show_time" type="checkbox" role="switch" data-config-key="show_time" /&gt;
+      &lt;/section&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;
+
+&lt;script&gt;
+  initializeConfig();
+  initializeFreeGuess();
+  function init() {
+    // 主题
+    let is_dark_mode = localStorage.getItem("dark_mode") ?? "false";
+    let ele = document.querySelector("html");
+    if (is_dark_mode === "true") {
+      ele.setAttribute("data-theme", "dark");
+    } else {
+      ele.setAttribute("data-theme", "light");
+    }
+
+    // 挖空显示按钮
+    var view_btn = document.getElementById("preview_btn");
+    var eles = document.querySelectorAll("span.cloze");
+    if (eles.length &gt; 0) {
+      view_btn.style.display = "flex";
+    } else {
+      view_btn.style.display = "none";
+    }
+
+    // 显示牌组
+    let deck_container = document.getElementById("deck_container");
+    let deck_container_fallback = document.getElementById("deck_container_fallback");
+    let deck = "{{Deck}}";
+    deck_container.innerText = `${deck.replaceAll("::", " / ")}`;
+    if (localStorage.getItem("show_deck") === "true") {
+      deck_container.style.display = "flex";
+      deck_container_fallback.style.display = "none";
+    } else {
+      deck_container_fallback.style.display = "flex";
+      deck_container.style.display = "none";
+    }
+    // 显示标签
+    let tag_container = document.getElementById("tag_container");
+    let tags = `{{Tags}}`;
+    if (tags.trim() !== "") {
+      const tagArray = tags.split(' ').map(tag =&gt; tag.trim()).filter(tag =&gt; tag !== ""); // 过滤掉空字符串
+      const tagSpans = tagArray.map(tag =&gt; `&lt;span class="tag"&gt;${tag}&lt;/span&gt;`).join('');
+      tag_container.innerHTML = `${tagSpans}`;
+    } else {
+      tag_container.innerHTML = "暂无标签";
+    }
+    // 显示出处
+    let source_container = document.getElementById("source_container");
+    let source = `{{Source}}`.trim();
+    source_container.innerHTML = source;
+    if (localStorage.getItem("show_source") === "true" &amp;&amp; source !== "") {
+      source_container.style.display = "flex";
+    } else {
+      source_container.style.display = "none";
+    }
+    // 显示用时
+    let time_container = document.getElementById("time_container");
+    // 清除定时器
+    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+    if (interval_id &gt; 0) {
+      clearInterval(interval_id);
+    }
+    let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
+    let minutes = Math.floor(total_seconds / 60);
+    let seconds = total_seconds % 60;
+    time_container.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    let show_footer_detail = document.getElementById("show_footer");
+    console.log("show_footer: ", localStorage.getItem("show_footer"));
+    show_footer_detail.open = localStorage.getItem("show_footer") === "true";
+  }
+
+  function go_prev() {
+    const targetDiv = document.querySelector("#qa");
+    for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+      if (!ele.classList.contains("activated")) {
+        ele.classList.toggle("activated");
+        break;
+      }
+    }
+  }
+  
+  function go_next() {
+    const targetDiv = document.querySelector("#qa");
+    for (const ele of document.querySelectorAll(".cloze")) {
+      if (ele.classList.contains("activated")) {
+        ele.classList.toggle("activated");
+        break;
+      }
+    }
+  }
+  
+  function preview_toggle() {
+    let btn = document.querySelector('#preview_btn');
+    const eyeOpen = document.getElementById('eyeOpen'),
+      eyeClosed = document.getElementById('eyeClosed');
+    if (eyeOpen.style.display === 'none') {
+      document.querySelectorAll("span.cloze").forEach(ele =&gt; {
+        if (!ele.classList.contains("activated")) {
+          ele.classList.toggle("activated");
+        }
+      });
+      eyeOpen.style.display = 'flex';
+      eyeClosed.style.display = 'none';
+    } else {
+      document.querySelectorAll("span.cloze").forEach(ele =&gt; {
+        if (ele.classList.contains("activated")) {
+          ele.classList.toggle("activated");
+        }
+      });
+      eyeOpen.style.display = 'none';
+      eyeClosed.style.display = 'flex';
+    }
+  }
+  
+  // 绑定快捷键
+  function keyboardHandler(e) {
+      console.log("e.key:", e.key);
+      if (e.key == "ArrowLeft") { // 方向键左
+          go_prev();
+      } else if (e.key == "ArrowRight") { // 方向键右
+          go_next();
+      }
+      document.addEventListener("keyup", keyboardHandler, { once: true });
+  }
+  document.addEventListener("keyup", keyboardHandler, { once: true });
+  
+  init();
+&lt;/script&gt;
+&lt;script&gt;
+// 定义配置项的默认值，方便管理
+    var configDefaults = {
+        "dark_mode": false,
+        "show_deck": true,
+        "show_tag": true,
+        "show_source": true,
+        "show_time": true,
+    };
+
+    // 监听器用于处理所有复选框的变更
+    function handleCheckboxChange(event) {
+        console.log(event);
+        const checkbox = event.target;
+        const configKey = checkbox.dataset.configKey;
+        const isChecked = checkbox.checked;
+        localStorage.setItem(configKey, isChecked.toString());
+
+        console.log({
+            configKey, isChecked
+        });
+
+        if (configKey === "dark_mode") {
+            console.log("dark mode");
+            let ele = document.querySelector("html");
+
+            if (isChecked) {
+                ele.setAttribute("data-theme", "dark");
+            }
+
+            else {
+                ele.setAttribute("data-theme", "light");
+            }
+        }
+
+        else if (configKey === "show_deck") {
+
+            if (isChecked) {
+                document.getElementById("deck_container").style.display = "flex";
+                document.getElementById("deck_container_fallback").style.display = "none";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display = "none";
+                document.getElementById("deck_container_fallback").style.display = "flex";
+            }
+        }
+
+        else if (configKey === "show_tag") {
+            if (isChecked) {
+                document.getElementById("tag_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display = "none";
+            }
+        }
+        else if (configKey === "show_source") {
+            if (isChecked) {
+                document.getElementById("source_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("source_container").style.display = "none";
+            }
+        }
+        else if (configKey === "show_time") {
+            if (isChecked) {
+                document.getElementById("time_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display = "none";
+            }
+        }
+    }
+
+    function checkAndSetTheme() {
+        if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
+            return;
+        }
+
+        const htmlElement = document.querySelector("html");
+        const bodyElement = document.querySelector("body");
+
+        if (!htmlElement || !bodyElement) {
+            console.error("HTML or Body element not found!");
+            return;
+        }
+
+        const nightModeClasses = ["night-mode", "night_mode", "nightMode"];
+
+        // 检查 html 元素
+        const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
+
+        // 检查 body 元素
+        const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
+
+        // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+        const isDarkMode = isHtmlNightMode || isBodyNightMode;
+
+        if (isDarkMode) {
+            console.log("dark");
+            htmlElement.setAttribute("data-theme", "dark");
+            localStorage.setItem("dark_mode", true);
+        }
+
+        else {
+            console.log("light");
+            htmlElement.setAttribute("data-theme", "light");
+            localStorage.setItem("dark_mode", false);
+        }
+    }
+
+    // 初始化配置
+    function initializeConfig() {
+        checkAndSetTheme();
+        const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+
+        configCheckboxes.forEach(checkbox =&gt; {
+            const configKey = checkbox.dataset.configKey;
+            let storedValue = localStorage.getItem(configKey);
+
+            console.log({
+                configKey
+            });
+
+            // 根据不同的配置项，解析 localStorage 中的值
+            if (storedValue === null) {
+                // 如果 localStorage 中没有该项，使用默认值
+                checkbox.checked = configDefaults[configKey];
+                localStorage.setItem(configKey, configDefaults[configKey]);
+            }
+
+            else {
+                checkbox.checked = storedValue === "true";
+            }
+
+            // 添加事件监听器
+            checkbox.addEventListener("change", handleCheckboxChange);
+
+            if (configKey === "show_deck") {
+                if (checkbox.checked) {
+                    document.getElementById("deck_container").style.display = "flex";
+                }
+
+                else {
+                    document.getElementById("deck_container").style.display = "none";
+                }
+            }
+
+            else if (configKey === "show_tag") {
+                if (checkbox.checked) {
+                    document.getElementById("tag_container").style.display = "flex";
+                }
+
+                else {
+                    document.getElementById("tag_container").style.display = "none";
+                }
+            }
+
+            else if (configKey === "show_time") {
+                if (checkbox.checked) {
+                    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                    if (interval_id &gt; 0) {
+                        clearInterval(interval_id);
+                    }
+
+                    document.getElementById("time_container").style.display = "flex";
+                }
+
+                else {
+                    document.getElementById("time_container").style.display = "none";
+                }
+            }
+        });
+
+        // 绑定关闭按钮事件
+        const closeBtn = document.getElementById("close-config-btn");
+
+        if (closeBtn) {
+            closeBtn.addEventListener("click", () =&gt; {
+                const dialog = document.getElementById("config-dialog");
+
+                if (dialog) {
+                    dialog.close();
+                }
+            });
+        }
+    }
 
 
-&lt;/script&gt;</textarea>
+    function toggleConfig() {
+        console.log("toggleConfig");
+        const configDialog = document.getElementById('config-dialog');
+
+        if (configDialog.open) {
+            configDialog.close();
+        }
+
+        else {
+            configDialog.showModal();
+        }
+    }
+
+    var show_all_clips_flag = true;
+    function initializeFreeGuess() {
+        const targetDiv = document.querySelector("#qa");
+
+        if (!targetDiv) {
+            return;
+        }
+
+        const clozeRegex = /\[\[c(\d+)::(.*?)\]\]/gm;
+        const text = targetDiv.innerHTML;
+        let final_html_content = "";
+        let last_pos = 0;
+        let hasCloze = false;
+        let matches;
+
+        while ((matches = clozeRegex.exec(text)) !== null) {
+            console.log(matches);
+            hasCloze = true;
+            let [fullMatch,
+                index,
+                content] = matches;
+            let start = matches.index;
+
+            // Append text before the cloze
+            final_html_content += text.slice(last_pos, start);
+
+            // Create and append the cloze span
+            let clozeId = `c${index}`;
+
+            final_html_content += `&lt;span class="cloze activated" cloze_id="${clozeId}" onclick="toggleClip(this)"&gt;${content}&lt;/span&gt;`;
+            last_pos = start + fullMatch.length;
+        }
+
+        // Append remaining text after the last cloze
+        final_html_content += text.slice(last_pos);
+
+        if (hasCloze) {
+            targetDiv.innerHTML = final_html_content;
+            const showAllContainer = document.getElementById("show_all_container");
+
+            if (showAllContainer) {
+                showAllContainer.style.display = "block";
+            }
+        }
+    }
+
+    function toggleClip(element) {
+        // Find all clips with the same cloze_id and toggle them
+        const clozeId = element.getAttribute("cloze_id");
+
+        if (clozeId) {
+            document.querySelectorAll(`span[cloze_id="${clozeId}"]`).forEach(el =&gt; {
+                el.classList.toggle("activated");
+            });
+        }
+    }
+
+    function toggleAllClips() {
+        const allClips = document.querySelectorAll("span.cloze");
+
+        allClips.forEach(clip =&gt; {
+            if (show_all_clips_flag) {
+                // If showing all, remove 'activated' class to reveal text
+                clip.classList.remove("activated");
+            }
+
+            else {
+                // If hiding all, add 'activated' class to hide text
+                clip.classList.add("activated");
+            }
+        });
+        // Flip the flag for the next click
+        show_all_clips_flag = !show_all_clips_flag;
+    }
+&lt;/script&gt;
+</textarea>
+    </div>
+    <div class="code-block">
+      <h4>style.css <span class="copy-btn" onclick="copyText('css-code-0')">复制</span></h4>
+      <textarea id="css-code-0" class="code-area" readonly>.card {
+    font-family: -apple-system-font, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif;
+    font-size: 20px;
+    text-align: left;
+    color: var(--pico-color);
+    background-color: var(--pico-background-color);
+}
+
+body {
+    font-size: 20px;
+    text-align: left;
+}
+
+html,
+body,
+#content,
+#qa,
+.container {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+article {
+    color: var(--pico-color);
+    background-color: var(--pico-background-color);
+}
+
+#deck_container,
+#deck_container_fallback,
+#tag_container,
+#source_container,
+#time_container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.8em;
+    color: var(--pico-muted-color);
+    margin-top: 0.5em;
+    padding: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+#tag_container span.tag {
+    display: inline-block;
+    /* 让 span 可以设置 padding 和 margin */
+    padding: 2px 6px;
+    background-color: #007bff;
+    /* 主要的品牌蓝色 */
+    color: white;
+    border-radius: 4px;
+    /* 圆角 */
+    font-size: 0.8em;
+    font-weight: 500;
+    /* 中等粗细的字体 */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* 添加过渡效果 */
+    cursor: default;
+    /* 默认光标，如果你希望点击可以做些什么，可以改成 pointer */
+    white-space: nowrap;
+    /* 防止标签内的文本换行 */
+}
+
+/* 鼠标悬停时的样式 */
+#tag_container span.tag:hover {
+    background-color: #0056b3;
+    /* 深一点的蓝色 */
+    transform: translateY(-1px);
+    /* 轻微向上移动 */
+}
+
+#time_container::before {
+    content: "用时:";
+    font-weight: bold;
+    color: var(--pico-color);
+    margin-right: 8px;
+    font-size: 1em;
+}
+
+/* 第一个标签前的 "标签:" 文本样式 */
+#tag_container::before {
+    content: "标签:";
+    font-weight: bold;
+    color: var(--pico-color);
+    margin-right: 8px;
+    font-size: 1em;
+}
+
+#source_container::before {
+    content: "出处:";
+    font-weight: bold;
+    color: var(--pico-color);
+    margin-right: 8px;
+    font-size: 1em;
+}
+
+.heading {
+    text-align: left;
+    padding-left: 0.5em;
+    border-left: 4px solid #4891e7;
+    color: var(--pico-color);
+    font-weight: bold;
+}
+
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- CLOZE (FREE GUESS) STYLES --- */
+span.cloze {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-weight: 600;
+    border-bottom: 1px solid var(--pico-primary-underline);
+}
+
+span.cloze.activated {
+    color: transparent;
+}
+
+span.cloze.activated::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 1em;
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+span.cloze.activated:hover::after {
+    opacity: 1;
+}
+
+
+
+/* --- Navigation --- */
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0.5rem, 2.5vw, 1rem);
+    margin: 16px auto;
+}
+
+.nav-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: clamp(2.1rem, 7vw, 2.4rem);
+    height: clamp(2.1rem, 7vw, 2.4rem);
+    background-color: #4a86e8;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-btn:hover {
+    background-color: #3a76d8;
+    transform: scale(1.05);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+.nav-btn svg {
+    stroke: white;
+    width: 55%;
+    height: 55%;
+}
+
+
+/* --- MISC STYLES --- */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+}
+
+/* 幕布文本样式 */
+.text-color-dark {
+    color: #51565d;
+}
+
+.text-color-red {
+    color: #dc2d1e;
+}
+
+.text-color-yellow {
+    color: #ffaf38;
+}
+
+.text-color-green {
+    color: #75c940;
+}
+
+.text-color-blue {
+    color: #3da8f5;
+}
+
+.text-color-purple {
+    color: #797ec9;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.strikethrough {
+    text-decoration: line-through !important;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.highlight-yellow {
+    background-color: #f9f989;
+}
+
+.highlight-red {
+    background-color: #f5bdbc;
+}
+
+.highlight-blue {
+    background-color: #c5edfd;
+}
+
+.highlight-grey {
+    background-color: #d1d3d8;
+}
+
+.highlight-olive {
+    background-color: #e4fec1;
+}
+
+.highlight-pink {
+    background-color: #f1ccfc;
+}
+
+.highlight-cyan {
+    background-color: #cffdde;
+}
+
+.list-marker {
+    margin-right: 0.5em;
+    display: inline-block;
+    min-width: 1.5em;
+    text-align: right;
+    vertical-align: top;
+}
+
+.list-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.2em;
+}
+
+.list-content {
+    flex: 1;
+    display: inline-block;
+}</textarea>
     </div>
   </div>
 
@@ -1192,35 +1482,9 @@ table {
     var flags = new Array();
     localStorage.setItem("idx", idx);
     localStorage.setItem("cloze_ids", cloze_ids);
-    var mode = "{{Mode}}";
     function init() {
         // 挖空
-        switch (mode) {
-            case "free_guess": {
-                free_guess_init();
-                break;
-            }
-            case "mask_one_guess_one": {
-                mask_one_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_one": {
-                mask_all_guess_one_init();
-                break;
-            }
-            case "mask_all_guess_all": {
-                mask_all_guess_all_init();
-                break;
-            }
-            case "mask_one_guess_one_multi": {
-                mask_one_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-            case "mask_all_guess_one_multi": {
-                mask_all_guess_one_multi_init(`{{Index}}`);
-                break;
-            }
-        }
+        free_guess_init();
         initializeConfig();
 
         // 主题
@@ -1281,109 +1545,18 @@ table {
     }
     init();
     function go_next() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of document.querySelectorAll(".cloze")) {
-                if (ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
+        for (const ele of document.querySelectorAll(".cloze")) {
             if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele == null || ele == undefined) {
-                return;
-            }
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
     function go_prev() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-                if (!ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+        for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+            if (!ele.classList.contains("activated")) {
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
@@ -1420,7 +1593,246 @@ table {
 		}
 		document.addEventListener("keyup", keyboardHandler, { once: true });
 
-&lt;/script&gt;</textarea>
+&lt;/script&gt;
+&lt;script&gt;
+// 定义配置项的默认值，方便管理
+
+var configDefaults = {
+    "dark_mode": false,
+    "show_deck": true,
+    "show_tag": true,
+    "show_time": true,
+};
+
+// 监听器用于处理所有复选框的变更
+function handleCheckboxChange(event) {
+    console.log(event);
+    const checkbox = event.target;
+    const configKey = checkbox.dataset.configKey;
+    const isChecked = checkbox.checked;
+    localStorage.setItem(configKey, isChecked.toString());
+
+    console.log({
+        configKey, isChecked
+    });
+
+    if (configKey === "dark_mode") {
+        console.log("dark mode");
+        let ele = document.querySelector("html");
+
+        if (isChecked) {
+            ele.setAttribute("data-theme", "dark");
+        }
+
+        else {
+            ele.setAttribute("data-theme", "light");
+        }
+    }
+
+    else if (configKey === "show_deck") {
+
+        if (isChecked) {
+            document.getElementById("deck_container").style.display = "flex";
+            document.getElementById("deck_container_fallback").style.display = "none";
+        }
+
+        else {
+            document.getElementById("deck_container").style.display = "none";
+            document.getElementById("deck_container_fallback").style.display = "flex";
+        }
+    }
+
+    else if (configKey === "show_tag") {
+        if (isChecked) {
+            document.getElementById("tag_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("tag_container").style.display = "none";
+        }
+    }
+
+    else if (configKey === "show_time") {
+        if (isChecked) {
+            document.getElementById("time_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("time_container").style.display = "none";
+        }
+    }
+}
+
+function checkAndSetTheme() {
+    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
+        return;
+    }
+
+    const htmlElement = document.querySelector("html");
+    const bodyElement = document.querySelector("body");
+
+    if (!htmlElement || !bodyElement) {
+        console.error("HTML or Body element not found!");
+        return;
+    }
+
+    const nightModeClasses = ["night-mode",
+        "night_mode",
+        "nightMode"];
+
+    // 检查 html 元素
+    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
+
+    // 检查 body 元素
+    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
+
+    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+    const isDarkMode = isHtmlNightMode || isBodyNightMode;
+
+    if (isDarkMode) {
+        console.log("dark");
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dark_mode", true);
+    }
+
+    else {
+        console.log("light");
+        htmlElement.setAttribute("data-theme", "light");
+        localStorage.setItem("dark_mode", false);
+    }
+}
+
+// 初始化配置
+function initializeConfig() {
+    checkAndSetTheme();
+    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+
+    configCheckboxes.forEach(checkbox =&gt; {
+        const configKey = checkbox.dataset.configKey;
+        let storedValue = localStorage.getItem(configKey);
+        // 根据不同的配置项，解析 localStorage 中的值
+        if (storedValue === null) {
+            // 如果 localStorage 中没有该项，使用默认值
+            checkbox.checked = configDefaults[configKey];
+            localStorage.setItem(configKey, configDefaults[configKey]);
+        }
+
+        else {
+            checkbox.checked = storedValue === "true";
+        }
+        console.log(configKey, checkbox.checked)
+
+        // 添加事件监听器
+        checkbox.addEventListener("change", handleCheckboxChange);
+
+        if (configKey === "show_deck") {
+            if (checkbox.checked) {
+                document.getElementById("deck_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_tag") {
+            if (checkbox.checked) {
+                document.getElementById("tag_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_time") {
+            if (checkbox.checked) {
+                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                if (interval_id &gt; 0) {
+                    clearInterval(interval_id);
+                }
+
+                document.getElementById("time_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display = "none";
+            }
+        }
+    });
+
+    // 绑定关闭按钮事件
+    const closeBtn = document.getElementById("close-config-btn");
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () =&gt; {
+            const dialog = document.getElementById("config-dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
+    }
+}
+
+
+function toggleConfig() {
+    console.log("toggleConfig");
+    const configDialog = document.getElementById('config-dialog');
+
+    if (configDialog.open) {
+        configDialog.close();
+    }
+
+    else {
+        configDialog.showModal();
+    }
+}
+
+&lt;/script &gt;
+    
+        var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
+
+        function free_guess_init() {
+            let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+        let content = matches[2];
+        let start = matches.index;
+        let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+        final_html_content += `${text.slice(pos, start)}`
+            }
+        let cloze_id = `c${index}`;
+        let span = document.createElement("span");
+        span.setAttribute("cloze_id", cloze_id);
+        span.innerHTML = content;
+        span.className = "cloze activated";
+        final_html_content += span.outerHTML;
+        last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+        final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                ele.classList.toggle("activated");
+            })
+        }
+        });
+    }
+&lt;/script&gt;
+</textarea>
     </div>
     <div class="code-block">
       <h4>back.html <span class="copy-btn" onclick="copyText('back-code-1')">复制</span></h4>
@@ -1547,177 +1959,40 @@ table {
             eyeClosed = document.getElementById('eyeClosed');
         eyeClosed.style.display = 'flex';
         eyeOpen.style.display = 'none';
-        switch (`{{Mode}}`) {
-            case "mask_all_guess_one_multi": {
-                let matches;
-                let last_pos = 0;
-                final_html_content = "";
-                const targetDiv = document.querySelector("#qa");
-                const text = targetDiv.innerHTML;
-                const target_index = "{{Index}}";
-                while ((matches = cloze_regex.exec(text)) !== null) {
-                    let index = matches[1];
-                    let content = matches[2];
-                    let start = matches.index;
-                    let end = start + matches[0].length;
-                    if (start &gt;= last_pos) {
-                        let pos = Math.max(0, last_pos - 1);
-                        final_html_content += `${text.slice(pos, start)}`
-                    }
-                    let cloze_id = `c${index}`;
-                    span = document.createElement("span");
-                    span.setAttribute("cloze_id", cloze_id);
-                    if (cloze_id === target_index) {
-                        span.className = "cloze";
-                    } else {
-                        span.className = "cloze2 activated";
-                    }
-                    span.innerHTML = content;
-                    final_html_content += span.outerHTML;
-                    last_pos = end + 1;
-                }
-                if (text.length &gt;= last_pos) {
-                    let pos = Math.max(0, last_pos - 1);
-                    final_html_content += `${text.slice(pos, text.length)}`
-                }
-                targetDiv.innerHTML = final_html_content;
-                document.querySelectorAll(".cloze").forEach(ele =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    ele.onclick = () =&gt; {
-                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                            ele.classList.toggle("activated");
-                        })
-                    }
-                });
-                break;
+        let matches;
+        let last_pos = 0;
+        final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+            let content = matches[2];
+            let start = matches.index;
+            let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+                let pos = Math.max(0, last_pos - 1);
+                final_html_content += `${text.slice(pos, start)}`
             }
-            case "mask_one_guess_one_multi": {
-                let matches;
-                let last_pos = 0;
-                final_html_content = "";
-                const targetDiv = document.querySelector("#qa");
-                const text = targetDiv.innerHTML;
-                const target_index = "{{Index}}";
-                while ((matches = cloze_regex.exec(text)) !== null) {
-                    let index = matches[1];
-                    let content = matches[2];
-                    let start = matches.index;
-                    let end = start + matches[0].length;
-                    if (start &gt;= last_pos) {
-                        let pos = Math.max(0, last_pos - 1);
-                        final_html_content += `${text.slice(pos, start)}`
-                    }
-                    let cloze_id = `c${index}`;
-                    let span = document.createElement("span");
-                    span.setAttribute("cloze_id", cloze_id);
-                    if (cloze_id === target_index) {
-                        span.className = "cloze";
-                        span.innerHTML = content;
-                        span.onclick = () =&gt; {
-                            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                                ele.classList.toggle("activated");
-                            })
-                        }
-                    } span.innerHTML = content;
-                    final_html_content += span.outerHTML;
-                    last_pos = end + 1;
-                }
-                if (text.length &gt;= last_pos) {
-                    let pos = Math.max(0, last_pos - 1);
-                    final_html_content += `${text.slice(pos, text.length)}`
-                }
-                targetDiv.innerHTML = final_html_content;
-                document.querySelectorAll(".cloze").forEach(ele =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    ele.onclick = () =&gt; {
-                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                            ele.classList.toggle("activated");
-                        })
-                    }
-                });
-                break;
-            }
-            case "mask_all_guess_one": {
-                let matches;
-                let last_pos = 0;
-                final_html_content = "";
-                const targetDiv = document.querySelector("#qa");
-                const text = targetDiv.innerHTML;
-                let target_index = cur_cloze_id;
-                while ((matches = cloze_regex.exec(text)) !== null) {
-                    let index = matches[1];
-                    let content = matches[2];
-                    let start = matches.index;
-                    let end = start + matches[0].length;
-                    if (start &gt;= last_pos) {
-                        let pos = Math.max(0, last_pos - 1);
-                        final_html_content += `${text.slice(pos, start)}`
-                    }
-                    let cloze_id = `c${index}`;
-                    let span = document.createElement("span");
-                    span.setAttribute("cloze_id", cloze_id);
-                    if (cloze_id === target_index) {
-                        span.className = "cloze";
-                    } else {
-                        span.className = "cloze2 activated";
-                    }
-                    span.innerHTML = content;
-                    final_html_content += span.outerHTML;
-                    last_pos = end + 1;
-                }
-                if (text.length &gt;= last_pos) {
-                    let pos = Math.max(0, last_pos - 1);
-                    final_html_content += `${text.slice(pos, text.length)}`
-                }
-                targetDiv.innerHTML = final_html_content;
-                document.querySelectorAll(".cloze").forEach(ele =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    ele.onclick = () =&gt; {
-                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                            ele.classList.toggle("activated");
-                        })
-                    }
-                });
-                break;
-            }
-            default: {
-                let matches;
-                let last_pos = 0;
-                final_html_content = "";
-                const targetDiv = document.querySelector("#qa");
-                const text = targetDiv.innerHTML;
-                while ((matches = cloze_regex.exec(text)) !== null) {
-                    let index = matches[1];
-                    let content = matches[2];
-                    let start = matches.index;
-                    let end = start + matches[0].length;
-                    if (start &gt;= last_pos) {
-                        let pos = Math.max(0, last_pos - 1);
-                        final_html_content += `${text.slice(pos, start)}`
-                    }
-                    let span = document.createElement("span");
-                    span.className = "cloze";
-                    span.setAttribute("cloze_id", `c${index}`);
-                    span.innerHTML = content;
-                    final_html_content += span.outerHTML;
-                    last_pos = end + 1;
-                }
-                if (text.length &gt;= last_pos) {
-                    let pos = Math.max(0, last_pos - 1);
-                    final_html_content += `${text.slice(pos, text.length)}`
-                }
-                targetDiv.innerHTML = final_html_content;
-                document.querySelectorAll(".cloze").forEach(ele =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    ele.onclick = () =&gt; {
-                        [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                            ele.classList.toggle("activated");
-                        })
-                    }
-                });
-                break;
-            }
+            let span = document.createElement("span");
+            span.className = "cloze";
+            span.setAttribute("cloze_id", `c${index}`);
+            span.innerHTML = content;
+            final_html_content += span.outerHTML;
+            last_pos = end + 1;
         }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+            final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
+                    ele.classList.toggle("activated");
+                })
+            }
+        });
     }
 
     function init() {
@@ -1780,109 +2055,18 @@ table {
     }
     init();
     function go_next() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of document.querySelectorAll(".cloze")) {
-                if (ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
+        for (const ele of document.querySelectorAll(".cloze")) {
             if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele == null || ele == undefined) {
-                return;
-            }
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let next_cloze_id = cloze_ids[(idx + 1) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", next_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === next_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
     function go_prev() {
-        const targetDiv = document.querySelector("#qa");
-        if (mode === "free_guess" || mode === "mask_all_guess_all") {
-            for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
-                if (!ele.classList.contains("activated")) {
-                    ele.classList.toggle("activated");
-                    break;
-                }
-            }
-        } else if (mode === "mask_all_guess_one") {
-            let ele = document.querySelector(".cloze");
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let cur_cloze_id = ele.getAttribute("cloze_id");
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze2 activated";
-                    }
-                })
-            }
-        } else if (mode === "mask_one_guess_one") {
-            let cur_cloze_id = "";
-            cur_cloze_id = localStorage.getItem("cur_cloze_id");
-            let ele = document.querySelector(`.cloze[cloze_id=${cur_cloze_id}]`);
-            if (ele.classList.contains("activated")) {
-                [].forEach.call(targetDiv.querySelectorAll(`.cloze[cloze_id=${cur_cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            } else {
-                let idx = cloze_ids.indexOf(cur_cloze_id);
-                let prev_cloze_id = cloze_ids[(idx - 1 + cloze_ids.length) % cloze_ids.length];
-                localStorage.setItem("cur_cloze_id", prev_cloze_id);
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id]`), (ele) =&gt; {
-                    let cloze_id = ele.getAttribute("cloze_id");
-                    if (cloze_id === prev_cloze_id) {
-                        ele.className = "cloze activated";
-                    } else {
-                        ele.className = "cloze";
-                    }
-                })
+        for (const ele of Array.from(document.querySelectorAll(".cloze")).reverse()) {
+            if (!ele.classList.contains("activated")) {
+                ele.classList.toggle("activated");
+                break;
             }
         }
     }
@@ -1890,7 +2074,7 @@ table {
         const eyeOpen = document.getElementById('eyeOpen'),
             eyeClosed = document.getElementById('eyeClosed');
         if (eyeOpen.style.display === 'none') {
-            for (const ele of Array.from(document.querySelectorAll(".cloze,.cloze2"))) {
+            for (const ele of document.querySelectorAll(".cloze")) {
                 if (!ele.classList.contains("activated")) {
                     ele.classList.toggle("activated");
                 }
@@ -1898,7 +2082,7 @@ table {
             eyeOpen.style.display = 'flex';
             eyeClosed.style.display = 'none';
         } else {
-            for (const ele of Array.from(document.querySelectorAll(".cloze,.cloze2"))) {
+            for (const ele of document.querySelectorAll(".cloze")) {
                 if (ele.classList.contains("activated")) {
                     ele.classList.toggle("activated");
                 }
@@ -1917,12 +2101,250 @@ table {
     			}
     			document.addEventListener("keyup", keyboardHandler, { once: true });
 		}
-		document.addEventListener("keyup", keyboardHandler, { once: true });ipt&gt;</textarea>
+		document.addEventListener("keyup", keyboardHandler, { once: true });&lt;/script&gt;
+&lt;script&gt;
+// 定义配置项的默认值，方便管理
+
+var configDefaults = {
+    "dark_mode": false,
+    "show_deck": true,
+    "show_tag": true,
+    "show_time": true,
+};
+
+// 监听器用于处理所有复选框的变更
+function handleCheckboxChange(event) {
+    console.log(event);
+    const checkbox = event.target;
+    const configKey = checkbox.dataset.configKey;
+    const isChecked = checkbox.checked;
+    localStorage.setItem(configKey, isChecked.toString());
+
+    console.log({
+        configKey, isChecked
+    });
+
+    if (configKey === "dark_mode") {
+        console.log("dark mode");
+        let ele = document.querySelector("html");
+
+        if (isChecked) {
+            ele.setAttribute("data-theme", "dark");
+        }
+
+        else {
+            ele.setAttribute("data-theme", "light");
+        }
+    }
+
+    else if (configKey === "show_deck") {
+
+        if (isChecked) {
+            document.getElementById("deck_container").style.display = "flex";
+            document.getElementById("deck_container_fallback").style.display = "none";
+        }
+
+        else {
+            document.getElementById("deck_container").style.display = "none";
+            document.getElementById("deck_container_fallback").style.display = "flex";
+        }
+    }
+
+    else if (configKey === "show_tag") {
+        if (isChecked) {
+            document.getElementById("tag_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("tag_container").style.display = "none";
+        }
+    }
+
+    else if (configKey === "show_time") {
+        if (isChecked) {
+            document.getElementById("time_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("time_container").style.display = "none";
+        }
+    }
+}
+
+function checkAndSetTheme() {
+    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
+        return;
+    }
+
+    const htmlElement = document.querySelector("html");
+    const bodyElement = document.querySelector("body");
+
+    if (!htmlElement || !bodyElement) {
+        console.error("HTML or Body element not found!");
+        return;
+    }
+
+    const nightModeClasses = ["night-mode",
+        "night_mode",
+        "nightMode"];
+
+    // 检查 html 元素
+    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
+
+    // 检查 body 元素
+    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
+
+    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+    const isDarkMode = isHtmlNightMode || isBodyNightMode;
+
+    if (isDarkMode) {
+        console.log("dark");
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dark_mode", true);
+    }
+
+    else {
+        console.log("light");
+        htmlElement.setAttribute("data-theme", "light");
+        localStorage.setItem("dark_mode", false);
+    }
+}
+
+// 初始化配置
+function initializeConfig() {
+    checkAndSetTheme();
+    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+
+    configCheckboxes.forEach(checkbox =&gt; {
+        const configKey = checkbox.dataset.configKey;
+        let storedValue = localStorage.getItem(configKey);
+        // 根据不同的配置项，解析 localStorage 中的值
+        if (storedValue === null) {
+            // 如果 localStorage 中没有该项，使用默认值
+            checkbox.checked = configDefaults[configKey];
+            localStorage.setItem(configKey, configDefaults[configKey]);
+        }
+
+        else {
+            checkbox.checked = storedValue === "true";
+        }
+        console.log(configKey, checkbox.checked)
+
+        // 添加事件监听器
+        checkbox.addEventListener("change", handleCheckboxChange);
+
+        if (configKey === "show_deck") {
+            if (checkbox.checked) {
+                document.getElementById("deck_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_tag") {
+            if (checkbox.checked) {
+                document.getElementById("tag_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_time") {
+            if (checkbox.checked) {
+                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                if (interval_id &gt; 0) {
+                    clearInterval(interval_id);
+                }
+
+                document.getElementById("time_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display = "none";
+            }
+        }
+    });
+
+    // 绑定关闭按钮事件
+    const closeBtn = document.getElementById("close-config-btn");
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () =&gt; {
+            const dialog = document.getElementById("config-dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
+    }
+}
+
+
+function toggleConfig() {
+    console.log("toggleConfig");
+    const configDialog = document.getElementById('config-dialog');
+
+    if (configDialog.open) {
+        configDialog.close();
+    }
+
+    else {
+        configDialog.showModal();
+    }
+}
+
+&lt;/script &gt;
+    
+        var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
+
+        function free_guess_init() {
+            let matches;
+        let last_pos = 0;
+        let final_html_content = "";
+        const targetDiv = document.querySelector("#qa");
+        const text = targetDiv.innerHTML;
+        while ((matches = cloze_regex.exec(text)) !== null) {
+            let index = matches[1];
+        let content = matches[2];
+        let start = matches.index;
+        let end = start + matches[0].length;
+            if (start &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+        final_html_content += `${text.slice(pos, start)}`
+            }
+        let cloze_id = `c${index}`;
+        let span = document.createElement("span");
+        span.setAttribute("cloze_id", cloze_id);
+        span.innerHTML = content;
+        span.className = "cloze activated";
+        final_html_content += span.outerHTML;
+        last_pos = end + 1;
+        }
+        if (text.length &gt;= last_pos) {
+            let pos = Math.max(0, last_pos - 1);
+        final_html_content += `${text.slice(pos, text.length)}`
+        }
+        targetDiv.innerHTML = final_html_content;
+        document.querySelectorAll(".cloze").forEach(ele =&gt; {
+            let cloze_id = ele.getAttribute("cloze_id");
+            ele.onclick = () =&gt; {
+            [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+                ele.classList.toggle("activated");
+            })
+        }
+        });
+    }
+&lt;/script&gt;
+</textarea>
     </div>
     <div class="code-block">
       <h4>style.css <span class="copy-btn" onclick="copyText('css-code-1')">复制</span></h4>
-      <textarea id="css-code-1" class="code-area" readonly>&lt;style&gt;
-.card {
+      <textarea id="css-code-1" class="code-area" readonly>.card {
     font-family: -apple-system-font, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei UI, Microsoft YaHei, Arial, sans-serif;
     font-size: 20px;
     text-align: left;
@@ -2065,39 +2487,6 @@ span.cloze.activated:hover::after {
     opacity: 1;
 }
 
-span.cloze2 {
-    margin: 0 0.3em;
-    position: relative;
-    display: inline-block;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    font-weight: 600;
-    border-bottom: 1px solid var(--pico-form-element-invalid-active-border-color);
-    background-color: var(--pico-background-color);
-}
-
-span.cloze2.activated {
-    color: transparent;
-}
-
-span.cloze2.activated::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    width: 100%;
-    height: 1em;
-    opacity: 0.85;
-    transition: all 0.3s ease;
-}
-
-span.cloze2.activated:hover::after {
-    opacity: 1;
-}
-
-
-
 table {
     border-collapse: collapse;
 }
@@ -2203,465 +2592,14 @@ mark.magenta {
     flex: 1;
     display: inline-block;
 }
-&lt;/style&gt;
-
-&lt;script&gt;
-// 定义配置项的默认值，方便管理
-
-var configDefaults= {
-    "dark_mode": false,
-    "show_deck": true,
-    "show_tag": true,
-    "show_time": true,
-};
-
-// 监听器用于处理所有复选框的变更
-function handleCheckboxChange(event) {
-    console.log(event);
-    const checkbox=event.target;
-    const configKey=checkbox.dataset.configKey;
-    const isChecked=checkbox.checked;
-    localStorage.setItem(configKey, isChecked.toString());
-
-    console.log({
-        configKey, isChecked
-    });
-
-if (configKey==="dark_mode") {
-    console.log("dark mode");
-    let ele=document.querySelector("html");
-
-    if (isChecked) {
-        ele.setAttribute("data-theme", "dark");
-    }
-
-    else {
-        ele.setAttribute("data-theme", "light");
-    }
-}
-
-else if (configKey==="show_deck") {
-
-    if (isChecked) {
-        document.getElementById("deck_container").style.display="flex";
-        document.getElementById("deck_container_fallback").style.display="none";
-    }
-
-    else {
-        document.getElementById("deck_container").style.display="none";
-        document.getElementById("deck_container_fallback").style.display="flex";
-    }
-}
-
-else if (configKey==="show_tag") {
-    if (isChecked) {
-        document.getElementById("tag_container").style.display="flex";
-    }
-
-    else {
-        document.getElementById("tag_container").style.display="none";
-    }
-}
-
-else if (configKey==="show_time") {
-    if (isChecked) {
-        document.getElementById("time_container").style.display="flex";
-    }
-
-    else {
-        document.getElementById("time_container").style.display="none";
-    }
-}
-}
-
-function checkAndSetTheme() {
-    if(localStorage.getItem("dark_mode")==="false" || localStorage.getItem("dark_mode")==="true") {
-        return;
-    }
-
-    const htmlElement=document.querySelector("html");
-    const bodyElement=document.querySelector("body");
-
-    if ( !htmlElement || !bodyElement) {
-        console.error("HTML or Body element not found!");
-        return;
-    }
-
-    const nightModeClasses=["night-mode",
-    "night_mode",
-    "nightMode"];
-
-    // 检查 html 元素
-    const isHtmlNightMode=nightModeClasses.some(className=&gt; htmlElement.classList.contains(className));
-
-    // 检查 body 元素
-    const isBodyNightMode=nightModeClasses.some(className=&gt; bodyElement.classList.contains(className));
-
-    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
-    const isDarkMode=isHtmlNightMode || isBodyNightMode;
-
-    if (isDarkMode) {
-        console.log("dark");
-        htmlElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("dark_mode", true);
-    }
-
-    else {
-        console.log("light");
-        htmlElement.setAttribute("data-theme", "light");
-        localStorage.setItem("dark_mode", false);
-    }
-}
-
-// 初始化配置
-function initializeConfig() {
-    checkAndSetTheme();
-    const configCheckboxes=document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
-
-    configCheckboxes.forEach(checkbox=&gt; {
-            const configKey=checkbox.dataset.configKey;
-            let storedValue=localStorage.getItem(configKey);
-        // 根据不同的配置项，解析 localStorage 中的值
-        if (storedValue===null) {
-            // 如果 localStorage 中没有该项，使用默认值
-            checkbox.checked=configDefaults[configKey];
-            localStorage.setItem(configKey, configDefaults[configKey]);
-        }
-
-        else {
-            checkbox.checked=storedValue==="true";
-        }
-        console.log(configKey,checkbox.checked)
-
-        // 添加事件监听器
-        checkbox.addEventListener("change", handleCheckboxChange);
-
-        if (configKey==="show_deck") {
-            if (checkbox.checked) {
-                document.getElementById("deck_container").style.display="flex";
-            }
-
-            else {
-                document.getElementById("deck_container").style.display="none";
-            }
-        }
-
-        else if (configKey==="show_tag") {
-            if (checkbox.checked) {
-                document.getElementById("tag_container").style.display="flex";
-            }
-
-            else {
-                document.getElementById("tag_container").style.display="none";
-            }
-        }
-
-        else if (configKey==="show_time") {
-            if (checkbox.checked) {
-                let interval_id=Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                if (interval_id &gt; 0) {
-                    clearInterval(interval_id);
-                }
-
-                document.getElementById("time_container").style.display="flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display="none";
-            }
-        }
-    });
-
-// 绑定关闭按钮事件
-const closeBtn=document.getElementById("close-config-btn");
-
-if (closeBtn) {
-    closeBtn.addEventListener("click", ()=&gt; {
-            const dialog=document.getElementById("config-dialog");
-
-            if (dialog) {
-                dialog.close();
-            }
-        });
-}
-}
-
-
-function toggleConfig() {
-    console.log("toggleConfig");
-    const configDialog=document.getElementById('config-dialog');
-
-    if (configDialog.open) {
-        configDialog.close();
-    }
-
-    else {
-        configDialog.showModal();
-    }
-}
-
-&lt;/script&gt;
-&lt;script&gt;
-    var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
-
-    function free_guess_init() {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let cloze_id = `c${index}`;
-            let span = document.createElement("span");
-            span.setAttribute("cloze_id", cloze_id);
-            span.innerHTML = content;
-            span.className = "cloze activated";
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-        });
-    }
-    function mask_one_guess_one_multi_init(target_index) {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let cloze_id = `c${index}`;
-            let span = document.createElement("span");
-            span.setAttribute("cloze_id", cloze_id);
-            if (cloze_id === target_index) {
-                span.className = "cloze activated";
-            }
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-        });
-    }
-    function mask_all_guess_one_multi_init(target_index) {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let cloze_id = `c${index}`;
-            let span = document.createElement("span");
-            span.setAttribute("cloze_id", cloze_id);
-            if (cloze_id === target_index) {
-                span.className = "cloze activated";
-            } else {
-                span.className = "cloze2 activated";
-            }
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze, .cloze2").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-        });
-    }
-    function mask_all_guess_all_init() {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        const target_index = "{{Index}}";
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let span = document.createElement("span");
-            span.setAttribute("cloze_id", "c1");
-            span.className = "cloze activated";
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-        });
-    }
-    function mask_one_guess_one_init() {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let span = document.createElement("span");
-            let cloze_id = `c${index}`;
-            span.setAttribute("cloze_id", cloze_id);
-            if (!cloze_ids.includes(cloze_id)) {
-                cloze_ids.push(cloze_id)
-            }
-            span.className = "cloze";
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-            if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
-                ele.className = "cloze activated";
-                localStorage.setItem("cur_cloze_id", cloze_ids[0]);
-            }
-        });
-    }
-    function mask_all_guess_one_init() {
-        let matches;
-        let last_pos = 0;
-        let final_html_content = "";
-        const targetDiv = document.querySelector("#qa");
-        const text = targetDiv.innerHTML;
-        const target_index = "{{Index}}";
-        while ((matches = cloze_regex.exec(text)) !== null) {
-            let index = matches[1];
-            let content = matches[2];
-            let start = matches.index;
-            let end = start + matches[0].length;
-            if (start &gt;= last_pos) {
-                let pos = Math.max(0, last_pos - 1);
-                final_html_content += `${text.slice(pos, start)}`
-            }
-            let cloze_id = `c${index}`;
-            let span = document.createElement("span");
-            span.setAttribute("cloze_id", cloze_id);
-            if (!cloze_ids.includes(cloze_id)) {
-                cloze_ids.push(cloze_id);
-            }
-            span.className = "cloze";
-            span.innerHTML = content;
-            final_html_content += span.outerHTML;
-            last_pos = end + 1;
-        }
-        if (text.length &gt;= last_pos) {
-            let pos = Math.max(0, last_pos - 1);
-            final_html_content += `${text.slice(pos, text.length)}`
-        }
-        targetDiv.innerHTML = final_html_content;
-        document.querySelectorAll(".cloze, .cloze2").forEach(ele =&gt; {
-            let cloze_id = ele.getAttribute("cloze_id");
-            ele.onclick = () =&gt; {
-                [].forEach.call(targetDiv.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
-                    ele.classList.toggle("activated");
-                })
-            }
-            if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
-                ele.className = "cloze activated";
-                if (cloze_ids.length &gt; 0 &amp;&amp; cloze_id == cloze_ids[0]) {
-                    ele.className = "cloze activated";
-                    localStorage.setItem("cur_cloze_id", cloze_ids[0]);
-                }
-            } else {
-                ele.className = "cloze2 activated";
-            }
-        });
-    }
-
-&lt;/script&gt;</textarea>
+</textarea>
     </div>
   </div>
 
   <div class="preview-section">
     <div class="editor-col">
       <h4>字段内容 (JSON) <span class="hint">修改后点渲染</span></h4>
-      <textarea id="fields-1" class="fields-area">{"ID": "", "Front": "[[c1::填空内容]] 是解剖学中的重要结构。", "Back": "这是背面内容", "Mode": "", "Index": "", "Source": "来源：示例教材", "Note": "备注说明"}</textarea>
+      <textarea id="fields-1" class="fields-area">{"Front": "[[c1::填空内容]] 是解剖学中的重要结构。", "Back": "这是背面内容", "Mode": "", "Index": "", "Source": "来源：示例教材", "Note": "备注说明"}</textarea>
       <div class="btn-row">
         <button class="btn" onclick="renderPreview(1)">渲染预览</button>
         <button class="btn btn-secondary" onclick="toggleSide(1)">切换正/背面</button>
@@ -3118,510 +3056,1429 @@ function toggleConfig() {
     document.getElementById("q-options")?.children[4]?.click();
     document.addEventListener("keyup", keyboardHandler, { once: true });
   };
-&lt;/script&gt;</textarea>
+&lt;/script&gt;
+&lt;script&gt;
+var configDefaults = {
+    "dark_mode": false,   // 暗黑模式
+    "show_deck": true,    // 显示牌组
+    "show_tag": true,    // 显示标签
+    "show_time": true,    // 显示用时
+    "show_type": true,    // 显示题型
+    "random_option": false,   // 随机选项
+    "auto_flip": true,    // 自动翻转
+    "statistics": true,    // 显示统计信息
+    "play_sound": true,    // 播放音效
+    "cloze_mode": false,   // 填空模式
+    "show_source": true,   // 显示出处
+};
+function handleCheckboxChange(event) {
+    console.log(event);
+    const checkbox = event.target;
+    const configKey = checkbox.dataset.configKey;
+    const isChecked = checkbox.checked;
+    localStorage.setItem(configKey, isChecked.toString());
+
+    console.log({
+        configKey, isChecked
+    });
+
+    if (configKey === "dark_mode") {
+        console.log("dark mode");
+        let ele = document.querySelector("html");
+
+        if (isChecked) {
+            ele.setAttribute("data-theme", "dark");
+        }
+
+        else {
+            ele.setAttribute("data-theme", "light");
+        }
+    }
+
+    else if (configKey === "show_deck") {
+
+        if (isChecked) {
+            document.getElementById("deck_container").style.display = "flex";
+            document.getElementById("deck_container_fallback").style.display = "none";
+        }
+
+        else {
+            document.getElementById("deck_container").style.display = "none";
+            document.getElementById("deck_container_fallback").style.display = "flex";
+        }
+    }
+
+    else if (configKey === "show_tag") {
+        if (isChecked) {
+            document.getElementById("tag_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("tag_container").style.display = "none";
+        }
+    }
+    else if (configKey === "show_source") {
+        if (isChecked) {
+            document.getElementById("source_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("source_container").style.display = "none";
+        }
+    }
+    else if (configKey === "show_time") {
+        if (isChecked) {
+            document.getElementById("time_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("time_container").style.display = "none";
+        }
+    }
+}
+
+function checkAndSetTheme() {
+    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
+        return;
+    }
+
+    const htmlElement = document.querySelector("html");
+    const bodyElement = document.querySelector("body");
+
+    if (!htmlElement || !bodyElement) {
+        console.error("HTML or Body element not found!");
+        return;
+    }
+
+    const nightModeClasses = ["night-mode",
+        "night_mode",
+        "nightMode"];
+
+    // 检查 html 元素
+    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
+
+    // 检查 body 元素
+    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
+
+    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+    const isDarkMode = isHtmlNightMode || isBodyNightMode;
+
+    if (isDarkMode) {
+        console.log("dark");
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dark_mode", true);
+    }
+
+    else {
+        console.log("light");
+        htmlElement.setAttribute("data-theme", "light");
+        localStorage.setItem("dark_mode", false);
+    }
+}
+
+// 初始化配置
+function initializeConfig() {
+    checkAndSetTheme();
+    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+    if (localStorage.getItem("show_footer") == null) {
+        localStorage.setItem("show_footer", true);
+    }
+    console.log("111", localStorage.getItem("show_footer"));
+    configCheckboxes.forEach(checkbox =&gt; {
+        const configKey = checkbox.dataset.configKey;
+        let storedValue = localStorage.getItem(configKey);
+
+        // 根据不同的配置项，解析 localStorage 中的值
+        if (storedValue === null) {
+            // 如果 localStorage 中没有该项，使用默认值
+            checkbox.checked = configDefaults[configKey];
+            localStorage.setItem(configKey, configDefaults[configKey]);
+        }
+
+        else {
+            checkbox.checked = storedValue === "true";
+        }
+
+        console.log(configKey, checkbox.checked) // 添加事件监听器
+        checkbox.addEventListener("change", handleCheckboxChange);
+
+        if (configKey === "show_deck") {
+            if (checkbox.checked) {
+                document.getElementById("deck_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_tag") {
+            if (checkbox.checked) {
+                document.getElementById("tag_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_time") {
+            if (checkbox.checked) {
+                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                if (interval_id &gt; 0) {
+                    clearInterval(interval_id);
+                }
+
+                document.getElementById("time_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display = "none";
+            }
+        }
+    });
+
+    // 绑定关闭按钮事件
+    const closeBtn = document.getElementById("close-config-btn");
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () =&gt; {
+            const dialog = document.getElementById("config-dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
+    }
+}
+
+
+function toggleConfig() {
+    console.log("toggleConfig");
+    const configDialog = document.getElementById('config-dialog');
+
+    if (configDialog.open) {
+        configDialog.close();
+    }
+
+    else {
+        configDialog.showModal();
+    }
+}
+
+&lt;/script &gt;
+&lt;/script&gt;
+</textarea>
     </div>
     <div class="code-block">
       <h4>back.html <span class="copy-btn" onclick="copyText('back-code-2')">复制</span></h4>
       <textarea id="back-code-2" class="code-area" readonly>&lt;!-- Author: Kevin2li --&gt;
+
 &lt;!-- Github: https://github.com/kevin2li/Kevin-Anki-Templates --&gt;
 
+
+
 &lt;link rel="stylesheet" href="__pico.blue.min.css"&gt;
+
 &lt;section&gt;
+
   &lt;article&gt;
+
     &lt;header style="padding: 0 0.5em;"&gt;
+
       &lt;div class="row"&gt;
+
         &lt;span id="type_container" style="display: flex;"&gt;选择题&lt;/span&gt;
+
         &lt;a onclick="toggleConfig()" style="cursor: pointer"&gt;
+
           &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="#6c757d" viewBox="0 0 512 512"&gt;
+
             &lt;path
+
               d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
+
           &lt;/svg&gt;
+
         &lt;/a&gt;
+
       &lt;/div&gt;
+
     &lt;/header&gt;
 
+
+
     &lt;article&gt;
+
       &lt;div class="question"&gt;
+
         &lt;div class="q-body"&gt;{{Question}}&lt;/div&gt;
+
         &lt;div id="q-clozes"&gt;&lt;/div&gt;
+
         &lt;div class="q-answers" id="q-options"&gt;&lt;/div&gt;
+
         &lt;div&gt;&lt;a onclick="recover_order()" style="display:none;" id="recover_order" class="secondary"&gt;还原顺序&lt;/a&gt;&lt;/div&gt;
+
         &lt;div id="audio" style="display: none"&gt;&gt;
+
           &lt;audio controls src="__correct.mp3" id="correct_audio"&gt;&lt;/audio&gt;
+
           &lt;audio controls src="__wrong.mp3" id="wrong_audio"&gt;&lt;/audio&gt;
+
         &lt;/div&gt;
+
       &lt;/div&gt;
+
       &lt;footer&gt;
+
         &lt;details id="show_footer" &gt;
+
           &lt;summary onclick="localStorage.setItem('show_footer', !document.getElementById('show_footer').open)"&gt;
+
             &lt;div style="display: inline-block;"&gt;
+
               &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
+
                 &lt;path
+
                   d="M 256 32 Q 317 33 368 62 L 368 62 L 368 62 Q 419 92 450 144 Q 480 197 480 256 Q 480 315 450 368 Q 419 420 368 450 Q 317 479 256 480 Q 195 479 144 450 Q 93 420 62 368 Q 32 315 32 256 Q 32 197 62 144 Q 93 92 144 62 Q 195 33 256 32 L 256 32 Z M 256 512 Q 326 511 384 478 L 384 478 L 384 478 Q 442 444 478 384 Q 512 323 512 256 Q 512 189 478 128 Q 442 68 384 34 Q 326 1 256 0 Q 186 1 128 34 Q 70 68 34 128 Q 0 189 0 256 Q 0 323 34 384 Q 70 444 128 478 Q 186 511 256 512 L 256 512 Z M 208 352 Q 193 353 192 368 Q 193 383 208 384 L 304 384 L 304 384 Q 319 383 320 368 Q 319 353 304 352 L 272 352 L 272 352 L 272 240 L 272 240 Q 271 225 256 224 L 216 224 L 216 224 Q 201 225 200 240 Q 201 255 216 256 L 240 256 L 240 256 L 240 352 L 240 352 L 208 352 L 208 352 Z M 256 184 Q 278 182 280 160 Q 278 138 256 136 Q 234 138 232 160 Q 234 182 256 184 L 256 184 Z" /&gt;
+
               &lt;/svg&gt;
+
             &lt;/div&gt;
+
           &lt;/summary&gt;
+
           &lt;div id="source_container" style="display: none;"&gt;
+
           &lt;/div&gt;
+
           &lt;div id="tag_container" style="display: none;"&gt;
+
           &lt;/div&gt;
+
           &lt;span id="deck_container" style="display: none;"&gt;&lt;/span&gt;
+
           &lt;div id="time_container" style="display: none;"&gt;00:00
+
           &lt;/div&gt;
+
         &lt;/details&gt;
+
       &lt;/footer&gt;
+
     &lt;/article&gt;
+
     &lt;article&gt;
+
       &lt;div class="heading"&gt;答案解析&lt;/div&gt;
+
       &lt;hr&gt;
+
       &lt;div id="choice_div"&gt;
+
         &lt;div id="answer_div"&gt;&lt;/div&gt;
+
       &lt;/div&gt;
+
       &lt;div style="margin-top: 0.5em;"&gt;{{Remarks}}&lt;/div&gt;
+
     &lt;/article&gt;
+
     {{#Notes}}
+
     &lt;article&gt;
+
       &lt;div class="heading"&gt;我的笔记&lt;/div&gt;
+
       &lt;hr&gt;
+
       &lt;div id="notes" class="container-fluid"&gt;{{Notes}}&lt;/div&gt;
+
     &lt;/article&gt;
+
     {{/Notes}}
+
     {{#Extra}}
+
     &lt;article&gt;
+
       &lt;div class="heading"&gt;额外补充&lt;/div&gt;
+
       &lt;hr&gt;
+
       &lt;div id="notes" class="container-fluid"&gt;{{Extra}}&lt;/div&gt;
+
     &lt;/article&gt;
+
     {{/Extra}}
+
     &lt;div id="statis_div"&gt;
+
       &lt;article&gt;
+
         &lt;div class="heading row"&gt;
+
           &lt;span&gt;
+
             答题统计
+
           &lt;/span&gt;
+
           &lt;a href="" onclick="resetStatis()" class="reset_btn"&gt;
+
           &lt;/a&gt;
+
         &lt;/div&gt;
+
         &lt;hr&gt;
+
         &lt;table id="stats_table"&gt;
+
           &lt;thead&gt;
+
             &lt;tr&gt;
+
               &lt;td&gt;本次作答题数&lt;/td&gt;
+
               &lt;td&gt;答对题数&lt;/td&gt;
+
               &lt;td&gt;答错题数&lt;/td&gt;
+
               &lt;td&gt;正确率&lt;/td&gt;
+
             &lt;/tr&gt;
+
           &lt;/thead&gt;
+
           &lt;tbody&gt;
+
             &lt;tr id="stats_tr"&gt;
+
               &lt;td&gt;5&lt;/td&gt;
+
               &lt;td&gt;2&lt;/td&gt;
+
               &lt;td&gt;3&lt;/td&gt;
+
               &lt;td&gt;33.33%&lt;/td&gt;
+
             &lt;/tr&gt;
+
           &lt;/tbody&gt;
+
         &lt;/table&gt;
+
       &lt;/article&gt;
+
     &lt;/div&gt;
+
   &lt;/article&gt;
+
 &lt;/section&gt;
+
 &lt;div id="audio" style="display: none"&gt;&gt;
+
   &lt;audio controls src="__correct.mp3" id="correct_audio"&gt;&lt;/audio&gt;
+
   &lt;audio controls src="__wrong.mp3" id="wrong_audio"&gt;&lt;/audio&gt;
+
 &lt;/div&gt;
+
 &lt;dialog id="config-dialog" class="modal" style="backdrop-filter: blur(0.05rem);"&gt;
+
   &lt;article&gt;
+
     &lt;header&gt;
+
       &lt;button aria-label="Close" rel="prev" onclick="toggleConfig()"&gt;&lt;/button&gt;
+
       &lt;p&gt;
+
         &lt;svg xmlns="http://www.w3.org/2000/svg" height="1em" fill="currentColor" viewBox="0 0 512 512"&gt;
+
           &lt;path
+
             d="M 256 0 Q 282 0 306 5 Q 312 6 321 10 Q 329 15 335 25 Q 338 30 340 37 L 349 75 L 349 75 Q 351 80 356 83 Q 361 86 366 85 L 404 74 L 404 74 Q 410 72 416 72 Q 428 72 436 77 Q 445 82 449 87 Q 482 125 498 174 Q 501 180 501 189 Q 502 199 496 209 Q 492 214 488 219 L 459 246 L 459 246 Q 456 250 456 256 Q 456 262 459 266 L 488 293 L 488 293 Q 492 298 496 303 Q 501 314 501 323 Q 501 333 498 338 Q 482 387 449 425 Q 445 430 436 435 Q 428 440 416 440 Q 410 440 404 438 L 366 427 L 366 427 Q 361 426 356 429 Q 351 432 349 437 L 340 475 L 340 475 Q 338 482 335 487 Q 329 497 321 502 Q 312 506 306 507 Q 282 512 256 512 Q 230 512 206 507 Q 200 506 191 502 Q 183 497 177 487 Q 174 482 172 475 L 163 437 L 163 437 Q 161 432 156 429 Q 151 426 146 427 L 108 438 L 108 438 Q 102 440 96 440 Q 84 440 76 435 Q 67 430 64 425 Q 30 387 14 338 Q 11 332 11 323 Q 10 313 16 303 Q 20 298 24 293 L 53 266 L 53 266 Q 56 262 56 256 Q 56 250 53 246 L 24 219 L 24 219 Q 20 214 16 209 Q 10 198 11 189 Q 11 179 14 174 Q 30 126 64 87 Q 67 82 76 77 Q 84 72 96 72 Q 102 72 108 74 L 146 85 L 146 85 Q 151 86 156 83 Q 161 80 163 75 L 172 37 L 172 37 Q 174 30 177 25 Q 183 15 191 10 Q 200 6 206 5 Q 230 0 256 0 L 256 0 Z M 218 51 L 210 87 L 218 51 L 210 87 Q 203 111 180 124 Q 157 137 132 131 L 98 121 L 98 121 Q 73 150 60 187 L 86 212 L 86 212 Q 104 230 104 256 Q 104 282 86 301 L 60 325 L 60 325 Q 73 362 98 391 L 133 381 L 133 381 Q 157 374 180 388 Q 203 401 210 425 L 218 461 L 218 461 Q 256 467 294 461 L 303 425 L 303 425 Q 310 401 332 388 Q 355 375 380 381 L 414 391 L 414 391 Q 439 362 452 325 L 426 300 L 426 300 Q 408 282 408 256 Q 408 230 426 211 L 452 187 L 452 187 Q 439 150 414 121 L 380 131 L 380 131 Q 355 138 332 124 Q 310 111 303 86 L 294 51 L 294 51 Q 256 45 218 51 L 218 51 Z M 208 256 Q 209 283 232 298 Q 256 310 280 298 Q 303 283 304 256 Q 303 229 280 214 Q 256 202 232 214 Q 209 229 208 256 L 208 256 Z M 256 352 Q 230 352 208 339 L 208 339 L 208 339 Q 186 326 173 304 Q 160 281 160 256 Q 160 231 173 208 Q 186 186 208 173 Q 230 160 256 160 Q 282 160 304 173 Q 326 186 339 208 Q 352 231 352 256 Q 352 281 339 304 Q 326 326 304 339 Q 282 352 256 352 L 256 352 Z" /&gt;
+
         &lt;/svg&gt;
+
         &lt;strong&gt; 配置&lt;/strong&gt;
+
       &lt;/p&gt;
+
     &lt;/header&gt;
+
     &lt;section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="dark_mode"&gt;显示题型&lt;/label&gt;
+
         &lt;input id="show_type" type="checkbox" role="switch" data-config-key="show_type" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_deck"&gt;显示牌组&lt;/label&gt;
+
         &lt;input id="show_deck" type="checkbox" role="switch" data-config-key="show_deck" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;显示标签&lt;/label&gt;
+
         &lt;input id="show_tag" type="checkbox" role="switch" data-config-key="show_tag" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;随机选项&lt;/label&gt;
+
         &lt;input id="random_option" type="checkbox" role="switch" data-config-key="random_option" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;自动翻转&lt;/label&gt;
+
         &lt;input id="auto_flip" type="checkbox" role="switch" data-config-key="auto_flip" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;做题统计&lt;/label&gt;
+
         &lt;input id="statistics" type="checkbox" role="switch" data-config-key="statistics" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;播放音效&lt;/label&gt;
+
         &lt;input id="play_sound" type="checkbox" role="switch" data-config-key="play_sound" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_tag"&gt;填空模式&lt;/label&gt;
+
         &lt;input id="cloze_mode" type="checkbox" role="switch" data-config-key="cloze_mode" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="dark_mode"&gt;暗黑模式&lt;/label&gt;
+
         &lt;input id="dark_mode" type="checkbox" role="switch" data-config-key="dark_mode" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_source"&gt;显示出处&lt;/label&gt;
+
         &lt;input id="show_source" type="checkbox" role="switch" data-config-key="show_source" /&gt;
+
       &lt;/section&gt;
+
       &lt;section class="row"&gt;
+
         &lt;label for="show_time"&gt;显示用时&lt;/label&gt;
+
         &lt;input id="show_time" type="checkbox" role="switch" data-config-key="show_time" /&gt;
+
       &lt;/section&gt;
+
     &lt;/section&gt;
+
   &lt;/article&gt;
+
 &lt;/dialog&gt;
+
 &lt;div id="options_data" style="display: none"&gt;{{Options}}&lt;/div&gt;
+
 &lt;script&gt;
+
   initializeConfig();
+
   var show_type = document.getElementById("show_type");
+
   var show_deck = document.getElementById("show_deck");
+
   var show_tag = document.getElementById("show_tag");
+
   var random_option = document.getElementById("random_option");
+
   var auto_flip = document.getElementById("auto_flip");
+
   var statistics = document.getElementById("statistics");
+
   var play_sound = document.getElementById("play_sound");
+
   var cloze_mode = document.getElementById("cloze_mode");
+
   var night_mode = document.getElementById("dark_mode");
 
 
+
+
+
   show_type.onchange = function () {
+
     localStorage.setItem("show_type", show_type.checked);
+
     update_type();
+
   };
+
+
+
 
 
   random_option.onchange = function () {
+
     localStorage.setItem("random_option", random_option.checked);
+
     updateOptions();
+
   };
 
+
+
   cloze_mode.onchange = function () {
+
     localStorage.setItem("cloze_mode", cloze_mode.checked);
+
     update_type();
+
     if (cloze_mode.checked) {
+
       updateClozes();
+
     } else {
+
       var choice_div = document.getElementById("choice_div");
+
       choice_div.style.display = "block";
+
       var q_options_div = document.getElementById("q-options");
+
       q_options_div.style.display = "block";
+
       var q_cloze_div = document.getElementById("q-clozes");
+
       q_cloze_div.style.display = "none";
+
       show_answers();
+
       updateOptions();
+
       updateStats();
+
     }
+
   }
+
   function update_type() {
+
     var q_type = document.getElementById("type_container");
+
     var answers = `{{Answers}}`.split("||");
+
     var show_type = eval(localStorage.getItem("show_type"));
+
     if (!eval(localStorage.getItem("cloze_mode"))) {
+
       if (show_type) {
+
         if (answers.length &gt; 1) {
+
           q_type.innerText = "多选题";
+
         } else {
+
           q_type.innerText = "单选题";
+
         }
+
       } else {
+
         q_type.innerText = "选择题";
+
       }
+
     } else {
+
       q_type.innerText = "填空题";
+
     }
+
   }
+
   function init() {
+
     console.log("cloze_mode: ", eval(localStorage.getItem("cloze_mode")));
+
     // 非填空模式
+
     if (!eval(localStorage.getItem("cloze_mode"))) {
+
       show_answers();
+
       updateOptions();
+
       updateStats();
+
       // 选项还原
+
       if (eval(localStorage.getItem("random_option"))) {
+
         document.getElementById("recover_order").style.display = "block";
+
       }
+
     } else {
+
       // 填空模式
+
       updateClozes();
+
     }
+
     update_type();
+
     // 主题
+
     let is_dark_mode = localStorage.getItem("dark_mode") ?? "false";
+
     let ele = document.querySelector("html");
+
     if (is_dark_mode === "true") {
+
       ele.setAttribute("data-theme", "dark");
+
     } else {
+
       ele.setAttribute("data-theme", "light");
+
     }
+
     // 显示牌组
+
     let deck_container = document.getElementById("deck_container");
+
     let deck = "{{Deck}}";
+
     deck_container.innerText = `${deck.replaceAll("::", " / ")}`;
+
     if (eval(localStorage.getItem("show_deck"))) {
+
       deck_container.style.display = "flex";
+
     } else {
+
       deck_container.style.display = "none";
+
     }
+
+
 
     // 显示标签
+
     let tag_container = document.getElementById("tag_container");
+
     let tags = `{{Tags}}`;
+
     if (tags.trim() !== "") {
+
       const tagArray = tags.split(' ').map(tag =&gt; tag.trim()).filter(tag =&gt; tag !== ""); // 过滤掉空字符串
+
       const tagSpans = tagArray.map(tag =&gt; `&lt;span class="tag"&gt;${tag}&lt;/span&gt;`).join('');
+
       tag_container.innerHTML = `${tagSpans}`;
+
     } else {
+
       tag_container.innerHTML = "暂无标签";
+
     }
+
     // 显示出处
+
     let source_container = document.getElementById("source_container");
+
     let source = `{{Source}}`.trim();
+
     source_container.innerHTML = source;
+
     if (localStorage.getItem("show_source") === "true" &amp;&amp; source !== "") {
+
       source_container.style.display = "flex";
+
     } else {
+
       source_container.style.display = "none";
+
     }
+
     // 显示用时
+
     let time_container = document.getElementById("time_container");
+
     // 清除定时器
+
     let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
     if (interval_id &gt; 0) {
+
       clearInterval(interval_id);
+
     }
+
     let total_seconds = Number.parseInt(localStorage.getItem("time_elapsed") || "0");
+
     let minutes = Math.floor(total_seconds / 60);
+
     let seconds = total_seconds % 60;
+
     time_container.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
     let show_footer_detail = document.getElementById("show_footer");
+
     console.log("show_footer: ", localStorage.getItem("show_footer"));
+
     show_footer_detail.open = localStorage.getItem("show_footer") === "true";
+
   }
+
   init();
 
+
+
   // 显示答案
+
   function show_answers(option_recover = false) {
+
     var options = `{{Options}}`.split("||");
+
     var correctAnswers = `{{Answers}}`.split("||");
+
     var selectedOptions = [];
+
     selectedOptions = localStorage.getItem("selectedOptions").split(",") || [];
+
     console.log("selectedOptions: ", selectedOptions);
+
     var answer_div = document.getElementById("answer_div");
+
     var ans_letters = [];
+
     var selected_letters = [];
+
     var seqs = [...Array(options.length).keys()].map((x) =&gt; x);
+
     if (!option_recover) {
+
       seqs = localStorage.getItem("seqs").split(",");
+
     }
+
     console.log({ seqs });
+
     console.log({ selectedOptions });
+
     for (let i = 0; i &lt; seqs.length; i++) {
+
       let val = eval(seqs[i]);
+
       console.log(i, val);
+
       if (correctAnswers.includes((val + 1).toString())) {
+
         if (option_recover) {
+
           ans_letters.push(String.fromCharCode(65 + val));
+
         } else {
+
           ans_letters.push(String.fromCharCode(65 + i));
+
         }
+
       }
+
       if (selectedOptions.includes((val + 1).toString())) {
+
         if (option_recover) {
+
           selected_letters.push(String.fromCharCode(65 + val));
+
         } else {
+
           selected_letters.push(String.fromCharCode(65 + i));
+
         }
+
       }
+
     }
+
     console.log({ ans_letters, selected_letters });
+
     var ans_letters_str = ans_letters.join("");
+
     var selected_letters_str = selected_letters.join("");
+
     var is_correct = false;
+
     if (ans_letters_str == selected_letters_str) {
+
       answer_div.innerHTML = `正确答案: &lt;font color="green"&gt;${ans_letters_str}&lt;/font&gt;&amp;nbsp;&amp;nbsp;你的答案：&lt;font color="green"&gt;${selected_letters_str}&lt;/font&gt;`;
+
       is_correct = true;
+
     } else {
+
       answer_div.innerHTML = `正确答案: &lt;font color="green"&gt;${ans_letters_str}&lt;/font&gt;&amp;nbsp;&amp;nbsp;你的答案：&lt;font color="#ff0000"&gt;${selected_letters_str}&lt;/font&gt;`;
+
     }
+
     if (option_recover) {
+
       return;
+
     }
+
     var is_play_sound = eval(localStorage.getItem("play_sound"));
+
     if (is_play_sound) {
+
       if (is_correct) {
+
         var audio = document.getElementById("correct_audio");
+
         audio.play();
+
       } else {
+
         var audio = document.getElementById("wrong_audio");
+
         audio.play();
+
       }
+
     }
+
     if (ans_letters_str == selected_letters_str) {
+
       if (
+
         localStorage.getItem("correct") == null ||
+
         localStorage.getItem("correct") == undefined
+
       ) {
+
         localStorage.setItem("correct", 1);
+
       } else {
+
         localStorage.setItem("correct", eval(localStorage.getItem("correct")) + 1);
+
       }
+
     } else {
+
       if (
+
         localStorage.getItem("wrong") == null ||
+
         localStorage.getItem("wrong") == undefined
+
       ) {
+
         localStorage.setItem("wrong", 1);
+
       } else {
+
         localStorage.setItem("wrong", eval(localStorage.getItem("wrong")) + 1);
+
       }
+
     }
+
   }
+
   // 更新选项
+
   function updateOptions(option_recover = false) {
+
     var options = document.getElementById("options_data").innerHTML.split("||");
+
     var correctAnswers = `{{Answers}}`.split("||");
+
     var selectedOptions = [];
+
     selectedOptions = localStorage.getItem("selectedOptions").split(",") || [];
+
     var q_options_div = document.getElementById("q-options");
+
     q_options_div.innerHTML = "";
+
     var seqs = [...Array(options.length).keys()].map((x) =&gt; x);
+
     if (!option_recover) {
+
       seqs = localStorage.getItem("seqs").split(",");
+
     }
+
     console.log("seqs: ", seqs);
+
     for (let i = 0; i &lt; seqs.length; i++) {
+
       let data = eval(seqs[i]);
+
       var option_div = document.createElement("div");
+
       let val = (data + 1).toString();
+
       option_div.setAttribute("data", val);
+
       option_div.innerHTML = `&lt;span&gt;${String.fromCharCode(65 + i)}. ${options[data]}&lt;/span&gt;`;
+
       if (selectedOptions.includes(val) &amp;&amp; correctAnswers.includes(val)) {
+
         option_div.className = "q-answer correct";
+
         option_div.innerHTML += `&lt;img src="__correct.svg" class="icon" /&gt;`;
+
       } else if (
+
         selectedOptions.includes(val) &amp;&amp;
+
         !correctAnswers.includes(val)
+
       ) {
+
         option_div.className = "q-answer incorrect";
+
         option_div.innerHTML += `&lt;img src="__error.svg" class="icon" /&gt;`;
+
       } else if (
+
         !selectedOptions.includes(val) &amp;&amp;
+
         correctAnswers.includes(val)
+
       ) {
+
         if (correctAnswers.length &gt; 1) {
+
           option_div.className = "q-answer should-select";
+
           option_div.innerHTML += `&lt;img src="__warning.png" class="icon" /&gt;`;
+
         } else {
+
           option_div.className = "q-answer correct";
+
           option_div.innerHTML += `&lt;img src="__correct.svg" class="icon" /&gt;`;
+
         }
+
       } else {
+
         option_div.className = "q-answer normal";
+
       }
+
       if (option_recover) {
+
         option_div.className += " reorder";
+
         option_div.style.animation = 'reorder 1s forwards';
+
       }
+
       q_options_div.appendChild(option_div);
+
     }
+
   }
+
   //   显示统计结果
+
   function updateStats() {
+
     var statis_div = document.getElementById("statis_div");
+
     var is_show_stats = eval(localStorage.getItem("statistics"));
+
     if (!is_show_stats) {
+
       statis_div.style.display = "none";
+
       return;
+
     }
+
     var correct_count = 0;
+
     var wrong_count = 0;
+
     correct_count = eval(localStorage.getItem("correct")) ?? 0;
+
     wrong_count = eval(localStorage.getItem("wrong")) ?? 0;
+
     var total_count = correct_count + wrong_count;
+
     var percent = (correct_count / total_count) * 100;
+
     var stats_tr = document.getElementById("stats_tr");
+
     stats_tr.innerHTML = `
+
     &lt;td&gt;${total_count}&lt;/td&gt;
+
     &lt;td&gt;${correct_count}&lt;/td&gt;
+
     &lt;td&gt;${wrong_count}&lt;/td&gt;
+
     &lt;td&gt;${percent.toFixed(2)}%&lt;/td&gt;
+
     `;
+
   }
+
+
+
 
 
   function updateClozes() {
+
     var mask = "&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;";
+
     var correctAnswers = `{{Answers}}`.split("||");
+
     var choice_div = document.getElementById("choice_div");
+
     choice_div.style.display = "none";
+
     var q_options_div = document.getElementById("q-options");
+
     q_options_div.style.display = "none";
+
     var q_cloze_div = document.getElementById("q-clozes");
+
     var options = `{{Options}}`.split("||");
+
     let final_html_content = "";
+
     for (let i = 0; i &lt; correctAnswers.length; i++) {
+
       let option_content = options[parseInt(correctAnswers[i]) - 1];
+
       let span = document.createElement("span");
+
       span.setAttribute("cloze_id", `c${i}`);
+
       span.setAttribute("cloze_text", `${option_content}`);
+
       span.innerHTML = option_content;
+
       span.className = "cloze-show";
+
       final_html_content += `${span.outerHTML}`;
+
       if (i != correctAnswers.length - 1) final_html_content += "，";
+
     }
+
     q_cloze_div.innerHTML = final_html_content;
+
     document.querySelectorAll(".cloze-hide, .cloze-show").forEach(ele =&gt; {
+
       let cloze_id = ele.getAttribute("cloze_id");
+
       ele.onclick = () =&gt; {
+
         [].forEach.call(q_cloze_div.querySelectorAll(`span[cloze_id=${cloze_id}]`), (ele) =&gt; {
+
           if (ele.className === 'cloze-hide') {
+
             ele.innerHTML = ele.getAttribute("cloze_text");
+
             ele.className = "cloze-show";
+
           } else {
+
             ele.innerHTML = mask;
+
             ele.className = "cloze-hide";
+
           }
+
         })
+
       }
+
     });
-  }
-  function resetStatis() {
-    localStorage.setItem("correct", 0);
-    localStorage.setItem("wrong", 0);
-    updateStats();
-  }
-  function recover_order() {
-    show_answers(true);
-    updateOptions(true);
-    updateStats();
+
   }
 
-&lt;/script&gt;</textarea>
+  function resetStatis() {
+
+    localStorage.setItem("correct", 0);
+
+    localStorage.setItem("wrong", 0);
+
+    updateStats();
+
+  }
+
+  function recover_order() {
+
+    show_answers(true);
+
+    updateOptions(true);
+
+    updateStats();
+
+  }
+
+
+
+&lt;/script&gt;
+&lt;script&gt;
+var configDefaults = {
+    "dark_mode": false,   // 暗黑模式
+    "show_deck": true,    // 显示牌组
+    "show_tag": true,    // 显示标签
+    "show_time": true,    // 显示用时
+    "show_type": true,    // 显示题型
+    "random_option": false,   // 随机选项
+    "auto_flip": true,    // 自动翻转
+    "statistics": true,    // 显示统计信息
+    "play_sound": true,    // 播放音效
+    "cloze_mode": false,   // 填空模式
+    "show_source": true,   // 显示出处
+};
+function handleCheckboxChange(event) {
+    console.log(event);
+    const checkbox = event.target;
+    const configKey = checkbox.dataset.configKey;
+    const isChecked = checkbox.checked;
+    localStorage.setItem(configKey, isChecked.toString());
+
+    console.log({
+        configKey, isChecked
+    });
+
+    if (configKey === "dark_mode") {
+        console.log("dark mode");
+        let ele = document.querySelector("html");
+
+        if (isChecked) {
+            ele.setAttribute("data-theme", "dark");
+        }
+
+        else {
+            ele.setAttribute("data-theme", "light");
+        }
+    }
+
+    else if (configKey === "show_deck") {
+
+        if (isChecked) {
+            document.getElementById("deck_container").style.display = "flex";
+            document.getElementById("deck_container_fallback").style.display = "none";
+        }
+
+        else {
+            document.getElementById("deck_container").style.display = "none";
+            document.getElementById("deck_container_fallback").style.display = "flex";
+        }
+    }
+
+    else if (configKey === "show_tag") {
+        if (isChecked) {
+            document.getElementById("tag_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("tag_container").style.display = "none";
+        }
+    }
+    else if (configKey === "show_source") {
+        if (isChecked) {
+            document.getElementById("source_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("source_container").style.display = "none";
+        }
+    }
+    else if (configKey === "show_time") {
+        if (isChecked) {
+            document.getElementById("time_container").style.display = "flex";
+        }
+
+        else {
+            document.getElementById("time_container").style.display = "none";
+        }
+    }
+}
+
+function checkAndSetTheme() {
+    if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
+        return;
+    }
+
+    const htmlElement = document.querySelector("html");
+    const bodyElement = document.querySelector("body");
+
+    if (!htmlElement || !bodyElement) {
+        console.error("HTML or Body element not found!");
+        return;
+    }
+
+    const nightModeClasses = ["night-mode",
+        "night_mode",
+        "nightMode"];
+
+    // 检查 html 元素
+    const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
+
+    // 检查 body 元素
+    const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
+
+    // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
+    const isDarkMode = isHtmlNightMode || isBodyNightMode;
+
+    if (isDarkMode) {
+        console.log("dark");
+        htmlElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dark_mode", true);
+    }
+
+    else {
+        console.log("light");
+        htmlElement.setAttribute("data-theme", "light");
+        localStorage.setItem("dark_mode", false);
+    }
+}
+
+// 初始化配置
+function initializeConfig() {
+    checkAndSetTheme();
+    const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
+    if (localStorage.getItem("show_footer") == null) {
+        localStorage.setItem("show_footer", true);
+    }
+    console.log("111", localStorage.getItem("show_footer"));
+    configCheckboxes.forEach(checkbox =&gt; {
+        const configKey = checkbox.dataset.configKey;
+        let storedValue = localStorage.getItem(configKey);
+
+        // 根据不同的配置项，解析 localStorage 中的值
+        if (storedValue === null) {
+            // 如果 localStorage 中没有该项，使用默认值
+            checkbox.checked = configDefaults[configKey];
+            localStorage.setItem(configKey, configDefaults[configKey]);
+        }
+
+        else {
+            checkbox.checked = storedValue === "true";
+        }
+
+        console.log(configKey, checkbox.checked) // 添加事件监听器
+        checkbox.addEventListener("change", handleCheckboxChange);
+
+        if (configKey === "show_deck") {
+            if (checkbox.checked) {
+                document.getElementById("deck_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("deck_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_tag") {
+            if (checkbox.checked) {
+                document.getElementById("tag_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("tag_container").style.display = "none";
+            }
+        }
+
+        else if (configKey === "show_time") {
+            if (checkbox.checked) {
+                let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
+
+                if (interval_id &gt; 0) {
+                    clearInterval(interval_id);
+                }
+
+                document.getElementById("time_container").style.display = "flex";
+            }
+
+            else {
+                document.getElementById("time_container").style.display = "none";
+            }
+        }
+    });
+
+    // 绑定关闭按钮事件
+    const closeBtn = document.getElementById("close-config-btn");
+
+    if (closeBtn) {
+        closeBtn.addEventListener("click", () =&gt; {
+            const dialog = document.getElementById("config-dialog");
+
+            if (dialog) {
+                dialog.close();
+            }
+        });
+    }
+}
+
+
+function toggleConfig() {
+    console.log("toggleConfig");
+    const configDialog = document.getElementById('config-dialog');
+
+    if (configDialog.open) {
+        configDialog.close();
+    }
+
+    else {
+        configDialog.showModal();
+    }
+}
+
+&lt;/script &gt;
+&lt;/script&gt;
+</textarea>
     </div>
     <div class="code-block">
       <h4>style.css <span class="copy-btn" onclick="copyText('css-code-2')">复制</span></h4>
-      <textarea id="css-code-2" class="code-area" readonly>&lt;style&gt;
-:root {
+      <textarea id="css-code-2" class="code-area" readonly>:root {
 }
 
 [data-theme=light] {
@@ -3972,219 +4829,6 @@ span.cloze.activated:hover::after {
 .highlight{
     color: #fda31d;
 }
-&lt;/style&gt;
-
-&lt;script&gt;
-    var configDefaults = {
-        "dark_mode": false,   // 暗黑模式
-        "show_deck": true,    // 显示牌组
-        "show_tag": true,    // 显示标签
-        "show_time": true,    // 显示用时
-        "show_type": true,    // 显示题型
-        "random_option": false,   // 随机选项
-        "auto_flip": true,    // 自动翻转
-        "statistics": true,    // 显示统计信息
-        "play_sound": true,    // 播放音效
-        "cloze_mode": false,   // 填空模式
-        "show_source": true,   // 显示出处
-    };
-    function handleCheckboxChange(event) {
-        console.log(event);
-        const checkbox = event.target;
-        const configKey = checkbox.dataset.configKey;
-        const isChecked = checkbox.checked;
-        localStorage.setItem(configKey, isChecked.toString());
-
-        console.log({
-            configKey, isChecked
-        });
-
-        if (configKey === "dark_mode") {
-            console.log("dark mode");
-            let ele = document.querySelector("html");
-
-            if (isChecked) {
-                ele.setAttribute("data-theme", "dark");
-            }
-
-            else {
-                ele.setAttribute("data-theme", "light");
-            }
-        }
-
-        else if (configKey === "show_deck") {
-
-            if (isChecked) {
-                document.getElementById("deck_container").style.display = "flex";
-                document.getElementById("deck_container_fallback").style.display = "none";
-            }
-
-            else {
-                document.getElementById("deck_container").style.display = "none";
-                document.getElementById("deck_container_fallback").style.display = "flex";
-            }
-        }
-
-        else if (configKey === "show_tag") {
-            if (isChecked) {
-                document.getElementById("tag_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("tag_container").style.display = "none";
-            }
-        }
-        else if (configKey === "show_source") {
-            if (isChecked) {
-                document.getElementById("source_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("source_container").style.display = "none";
-            }
-        }
-        else if (configKey === "show_time") {
-            if (isChecked) {
-                document.getElementById("time_container").style.display = "flex";
-            }
-
-            else {
-                document.getElementById("time_container").style.display = "none";
-            }
-        }
-    }
-
-    function checkAndSetTheme() {
-        if (localStorage.getItem("dark_mode") === "false" || localStorage.getItem("dark_mode") === "true") {
-            return;
-        }
-
-        const htmlElement = document.querySelector("html");
-        const bodyElement = document.querySelector("body");
-
-        if (!htmlElement || !bodyElement) {
-            console.error("HTML or Body element not found!");
-            return;
-        }
-
-        const nightModeClasses = ["night-mode",
-            "night_mode",
-            "nightMode"];
-
-        // 检查 html 元素
-        const isHtmlNightMode = nightModeClasses.some(className =&gt; htmlElement.classList.contains(className));
-
-        // 检查 body 元素
-        const isBodyNightMode = nightModeClasses.some(className =&gt; bodyElement.classList.contains(className));
-
-        // 如果 html 或 body 中任何一个包含了夜间模式类，则认为是夜间模式
-        const isDarkMode = isHtmlNightMode || isBodyNightMode;
-
-        if (isDarkMode) {
-            console.log("dark");
-            htmlElement.setAttribute("data-theme", "dark");
-            localStorage.setItem("dark_mode", true);
-        }
-
-        else {
-            console.log("light");
-            htmlElement.setAttribute("data-theme", "light");
-            localStorage.setItem("dark_mode", false);
-        }
-    }
-
-    // 初始化配置
-    function initializeConfig() {
-        checkAndSetTheme();
-        const configCheckboxes = document.querySelectorAll('input[type="checkbox"][role="switch"][data-config-key]');
-        if(localStorage.getItem("show_footer") == null){
-            localStorage.setItem("show_footer", true);
-        }
-        console.log("111", localStorage.getItem("show_footer"));
-        configCheckboxes.forEach(checkbox =&gt; {
-            const configKey = checkbox.dataset.configKey;
-            let storedValue = localStorage.getItem(configKey);
-
-            // 根据不同的配置项，解析 localStorage 中的值
-            if (storedValue === null) {
-                // 如果 localStorage 中没有该项，使用默认值
-                checkbox.checked = configDefaults[configKey];
-                localStorage.setItem(configKey, configDefaults[configKey]);
-            }
-
-            else {
-                checkbox.checked = storedValue === "true";
-            }
-
-            console.log(configKey, checkbox.checked) // 添加事件监听器
-            checkbox.addEventListener("change", handleCheckboxChange);
-
-            if (configKey === "show_deck") {
-                if (checkbox.checked) {
-                    document.getElementById("deck_container").style.display = "flex";
-                }
-
-                else {
-                    document.getElementById("deck_container").style.display = "none";
-                }
-            }
-
-            else if (configKey === "show_tag") {
-                if (checkbox.checked) {
-                    document.getElementById("tag_container").style.display = "flex";
-                }
-
-                else {
-                    document.getElementById("tag_container").style.display = "none";
-                }
-            }
-
-            else if (configKey === "show_time") {
-                if (checkbox.checked) {
-                    let interval_id = Number.parseInt(localStorage.getItem("timer_interval") || "0");
-
-                    if (interval_id &gt; 0) {
-                        clearInterval(interval_id);
-                    }
-
-                    document.getElementById("time_container").style.display = "flex";
-                }
-
-                else {
-                    document.getElementById("time_container").style.display = "none";
-                }
-            }
-        });
-
-        // 绑定关闭按钮事件
-        const closeBtn = document.getElementById("close-config-btn");
-
-        if (closeBtn) {
-            closeBtn.addEventListener("click", () =&gt; {
-                const dialog = document.getElementById("config-dialog");
-
-                if (dialog) {
-                    dialog.close();
-                }
-            });
-        }
-    }
-
-
-    function toggleConfig() {
-        console.log("toggleConfig");
-        const configDialog = document.getElementById('config-dialog');
-
-        if (configDialog.open) {
-            configDialog.close();
-        }
-
-        else {
-            configDialog.showModal();
-        }
-    }
-
-&lt;/script&gt;
 </textarea>
     </div>
   </div>

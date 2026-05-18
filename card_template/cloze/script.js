@@ -194,7 +194,7 @@ function toggleConfig() {
 }
 
 </script >
-    <script>
+    
         var cloze_regex = /\[\[c(\d+)::(.*?)\]\]/gm;
 
         function free_guess_init() {
@@ -235,4 +235,4 @@ function toggleConfig() {
         });
     }
 
-    </script>
+    
