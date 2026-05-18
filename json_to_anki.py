@@ -10,11 +10,9 @@ from typing import List, Dict, Any, Optional
 
 from anki_connect import (
     model_exists,
-    create_model,
     add_notes,
     create_deck,
 )
-from kevin_templates import get_model_config
 
 
 # ============================================================
@@ -196,21 +194,14 @@ class CardFactory:
 # ============================================================
 
 def ensure_model_exists(model_name: str) -> None:
-    """确保模型已存在，若不存在则创建"""
+    """确保模型已存在，若不存在则报错退出"""
     if model_exists(model_name):
-        print(f"  ✓ 模型已存在: {model_name}")
+        print(f"  OK 模型已存在: {model_name}")
         return
 
-    print(f"  → 创建模型: {model_name}")
-    config = get_model_config(model_name)
-    create_model(
-        model_name=model_name,
-        fields=config["fields"],
-        templates=config["templates"],
-        css=config["css"],
-        model_type=config["model_type"],
-    )
-    print(f"  ✓ 模型创建成功")
+    print(f"  ERR 模型不存在: {model_name}")
+    print(f"      请在 Anki 中手动导入该模板，或运行同步脚本获取模板。")
+    raise SystemExit(1)
 
 
 def import_cards(
