@@ -1,0 +1,29 @@
+[
+  {
+    "type": "qa",
+    "tags": ["test", "demo"],
+    "fields": {
+      "question": "红细胞的主要功能是什么？",
+      "answer": "运输氧气和二氧化碳",
+      "remark": "红细胞含有血红蛋白，可逆性地结合氧气"
+    }
+  },
+  {
+    "type": "cloze",
+    "tags": ["test", "demo"],
+    "fields": {
+      "question": "心脏有{{c1::四个}}腔室，分别是{{c2::左心房}}、{{c2::左心室}}、{{c2::右心房}}、{{c2::右心室}}。",
+      "remark": "心脏解剖基础"
+    }
+  },
+  {
+    "type": "choice",
+    "tags": ["test", "demo"],
+    "fields": {
+      "question": "人体最大的器官是什么？",
+      "answer": "3",
+      "options": "肝脏|心脏|皮肤|大脑",
+      "remark": "皮肤约占体重的16%"
+    }
+  }
+]
