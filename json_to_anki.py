@@ -139,21 +139,14 @@ def convert_qa_card(card: Dict[str, Any]) -> Dict[str, Any]:
     已有字段: ['Front', 'Back', 'Hint', 'Notes', 'Source']
     """
     fields = card.get("fields", {})
-    question = fields.get("question", "")
-    answer = fields.get("answer", "")
-    hint = fields.get("hint", "")
-    remark = fields.get("remark", "")
-
-    # 转换 answer 中的 [[cN::]] 为 HTML 高亮标签（QA 模板不支持 Cloze 语法）
-    answer_converted = convert_cloze_to_html(answer)
 
     return {
         "model": "Kevin Text QA Card v3",
         "fields": {
-            "Front": question,
-            "Back": answer_converted,
-            "Hint": hint,
-            "Notes": remark,
+            "Front": fields.get("question", ""),
+            "Back": fields.get("answer", ""),
+            "Hint": fields.get("hint", ""),
+            "Notes": fields.get("remark", ""),
             "Source": "",
         },
         "tags": card.get("tags", []),
@@ -164,24 +157,14 @@ def convert_cloze_card(card: Dict[str, Any]) -> Dict[str, Any]:
     """
     Cloze 类型卡片 → Kevin Text Cloze v5
     已有字段: ['ID', 'Front', 'Back', 'Mode', 'Index', 'Source', 'Note']
-
-    注意：此模板使用 JS 驱动挖空，非 Anki 原生 Cloze。
-    正面模板直接引用 {{Front}}，所以我们需要将 {{cN::text}} 格式的
-    内容放入 Front 字段，由模板 JS 在运行时解析。
     """
     fields = card.get("fields", {})
-    question = fields.get("question", "")
-    remark = fields.get("remark", "")
-
-    # 转换 [[cN::]] 为 Anki 的 {{cN::}} 语法
-    # Kevin Cloze v5 模板会在 JS 中解析 {{cN::text}} 格式
-    text = convert_cloze_syntax(question)
 
     return {
         "model": "Kevin Text Cloze v5",
         "fields": {
-            "Front": text,
-            "Note": remark,
+            "Front": fields.get("question", ""),
+            "Note": fields.get("remark", ""),
             "Source": "",
             "ID": "",
             "Back": "",
@@ -196,29 +179,16 @@ def convert_choice_card(card: Dict[str, Any]) -> Dict[str, Any]:
     """
     Choice 类型卡片 → Kevin Choice Card v3
     已有字段: ['Question', 'Options', 'Answers', 'Remarks', 'Notes', 'Source', 'Extra']
-
-    注意：Options 字段保持 || 分隔的原始格式，模板 JS 会自行 split("||")
-          并自动添加 A/B/C/D 前缀。Answers 字段传序号（如 "3"）。
     """
     fields = card.get("fields", {})
-    question = fields.get("question", "")
-    answer = fields.get("answer", "")
-    options = fields.get("options", "")
-    remark = fields.get("remark", "")
-
-    # 清理选项格式：去除多余空格，但保持 || 分隔
-    options_cleaned = "||".join(opt.strip() for opt in options.split("||") if opt.strip())
-
-    # 答案保持原始序号（模板 JS 会自动 split("||") 并解析）
-    correct_answer = answer.strip()
 
     return {
         "model": "Kevin Choice Card v3",
         "fields": {
-            "Question": question,
-            "Options": options_cleaned,
-            "Answers": correct_answer,
-            "Remarks": remark,
+            "Question": fields.get("question", ""),
+            "Options": fields.get("options", ""),
+            "Answers": fields.get("answer", ""),
+            "Remarks": fields.get("remark", ""),
             "Notes": "",
             "Source": "",
             "Extra": "",
