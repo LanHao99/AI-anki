@@ -4,9 +4,10 @@
 """
 
 import json
+import re
 import urllib.request
 from pathlib import Path
-from typing import Dict, Any
+from typing import Dict, Any, List, Tuple
 
 ANKI_CONNECT_URL = "http://127.0.0.1:8765"
 BASE_DIR = Path(__file__).parent
@@ -31,6 +32,14 @@ def invoke(action: str, **params) -> Any:
     return resp["result"]
 
 
+def extract_scripts_from_css(css: str) -> Tuple[str, List[str]]:
+    """从 CSS 文本中提取 <script>...</script> 块，返回 (纯CSS, [script内容列表])"""
+    pattern = re.compile(r"<script>(.*?)</script>", re.DOTALL)
+    scripts = pattern.findall(css)
+    clean_css = pattern.sub("", css).strip()
+    return clean_css, scripts
+
+
 def export_model(folder: str, model_name: str):
     """导出单个模型到子目录"""
     d = BASE_DIR / folder
@@ -39,12 +48,21 @@ def export_model(folder: str, model_name: str):
     templates = invoke("modelTemplates", modelName=model_name)
     first_key = list(templates.keys())[0]
     template = templates[first_key]
-    css = invoke("modelStyling", modelName=model_name).get("css", "")
+    raw_css = invoke("modelStyling", modelName=model_name).get("css", "")
     fields = invoke("modelFieldNames", modelName=model_name)
+
+    # 提取 CSS 中混入的 <script> 块
+    clean_css, scripts = extract_scripts_from_css(raw_css)
 
     (d / "front.html").write_text(template.get("Front", ""), encoding="utf-8")
     (d / "back.html").write_text(template.get("Back", ""), encoding="utf-8")
-    (d / "style.css").write_text(css, encoding="utf-8")
+    (d / "style.css").write_text(clean_css, encoding="utf-8")
+
+    # 保存提取出的 script 为独立文件
+    for idx, script_content in enumerate(scripts, start=1):
+        script_path = d / f"script_{idx}.js"
+        script_path.write_text(script_content.strip(), encoding="utf-8")
+
     meta = {
         "model_name": model_name,
         "template_name": first_key,
@@ -55,14 +73,16 @@ def export_model(folder: str, model_name: str):
     print(f"  {folder}/")
     print(f"    front.html ({len(template.get('Front', ''))} chars)")
     print(f"    back.html  ({len(template.get('Back', ''))} chars)")
-    print(f"    style.css  ({len(css)} chars)")
+    print(f"    style.css  ({len(clean_css)} chars)")
+    if scripts:
+        print(f"    scripts    ({len(scripts)} 个)")
     return {
         "folder": folder,
         "model_name": model_name,
         "fields": fields,
         "front": template.get("Front", ""),
         "back": template.get("Back", ""),
-        "css": css,
+        "css": raw_css,  # index.html 预览仍用原始 CSS（含 script）
     }
 
 
